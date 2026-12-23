@@ -25,7 +25,7 @@ video,iframe{width:100%;aspect-ratio:16/9;background:#000;border:0;border-radius
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .card{background:#151c28;border:1px solid #29364a;border-radius:7px;min-height:83px;display:flex;align-items:center;padding:11px;gap:10px;cursor:pointer}
 .card:active{border-color:#e50914}
-.card .icon{width:42px;height:42px;border-radius:7px;background:#242f42;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.icon{width:42px;height:42px;border-radius:7px;background:#242f42;display:grid;place-items:center;font-size:22px;flex-shrink:0}
 .card b{font-size:13px}
 .card small{display:block;color:#9ba9bd;font-size:11px;margin-top:5px}
 .live{color:#ff4050;font-size:10px;margin-top:5px}
@@ -82,15 +82,25 @@ const channels=[
 {name:"BTV Chattogram",cat:"বাংলাদেশ",url:"https://www.btvlive.gov.bd/"},
 {name:"সংসদ টিভি",cat:"বাংলাদেশ",url:"https://www.btvlive.gov.bd/"},
 {name:"Somoy TV",cat:"বাংলাদেশ",url:"https://www.youtube.com/@somoynews360/live"},
-{name:"Jamuna TV",cat:"বাংলাদেশ",url:"UCN6sm8iHiPd0cnoUardDAnw"},
-{naDAnw"},
-{name:"Channel 24",cat:"বাংলাদেশ",url:"UCHLqIOMPk20w-6cFgkA90jwEkattorme:"Ekattor TV",cat:"বাংলাদেশ",url:""},
-{name:"Independent TV",cat:"বাংলাদেশ",url:"UCATUkaOHwO9EP_W87zCiPbADBC
+{name:"Jamuna TV",cat:"বাংলাদেশ",url:"https://www.youtube.com/@JamunaTVbd/live"},
+{name:"Channel 24",cat:"বাংলাদেশ",url:""},
+{name:"Ekattor TV",cat:"বাংলাদেশ",url:""},
+{name:"Independent TV",cat:"বাংলাদেশ",url:""},
 {name:"DBC News",cat:"বাংলাদেশ",url:""},
 {name:"ATN News",cat:"বাংলাদেশ",url:""},
 {name:"NTV",cat:"বাংলাদেশ",url:""},
 {name:"RTV",cat:"বাংলাদেশ",url:""},
 {name:"Bangla Vision",cat:"বাংলাদেশ",url:""},
+
+{name:"Star Jalsha",cat:"ভারত",url:""},
+{name:"Zee Bangla",cat:"ভারত",url:""},
+{name:"Colors Bangla",cat:"ভারত",url:""},
+{name:"Sony Aath",cat:"ভারত",url:""},
+{name:"Sun Bangla",cat:"ভারত",url:""},
+{name:"Zee TV",cat:"ভারত",url:""},
+{name:"Sony TV",cat:"ভারত",url:""},
+{name:"Colors TV",cat:"ভারত",url:""},
+{name:"Star Plus",cat:"ভারত",url:""},
 
 {name:"T Sports",cat:"খেলাধুলা",url:""},
 {name:"Sony Sports Ten 1",cat:"খেলাধুলা",url:""},
@@ -103,14 +113,22 @@ const channels=[
 {name:"Star Sports Select 2",cat:"খেলাধুলা",url:""},
 {name:"beIN Sports",cat:"খেলাধুলা",url:""},
 {name:"Eurosport",cat:"খেলাধুলা",url:""},
-{name:"ESPN",cat:"খেলাধুলা",url:""}
+{name:"ESPN",cat:"খেলাধুলা",url:""},
+
+{name:"Al Jazeera",cat:"আন্তর্জাতিক",url:""},
+{name:"BBC News",cat:"আন্তর্জাতিক",url:""},
+{name:"CNN",cat:"আন্তর্জাতিক",url:""},
+{name:"DW News",cat:"আন্তর্জাতিক",url:""}
 ];
 
 let category="সব";
 let hls=null;
 
 function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
 }
 
 function renderTabs(){
@@ -128,11 +146,19 @@ render();
 
 function render(){
 let q=document.getElementById("search").value.toLowerCase();
-let data=channels.filter(c=>(category==="সব"||c.cat===category)&&c.name.toLowerCase().includes(q));
+let data=channels.filter(c=>
+(category==="সব"||c.cat===category)&&
+c.name.toLowerCase().includes(q)
+);
+
 document.getElementById("grid").innerHTML=data.map(c=>`
 <div class="card" onclick="playChannel('${encodeURIComponent(c.name)}')">
 <div class="icon">${c.cat==="খেলাধুলা"?"⚽":"📺"}</div>
-<div><b>${escapeHTML(c.name)}</b><small>${escapeHTML(c.cat)}</small><div class="live">● LIVE TV</div></div>
+<div>
+<b>${escapeHTML(c.name)}</b>
+<small>${escapeHTML(c.cat)}</small>
+<div class="live">● LIVE TV</div>
+</div>
 </div>`).join("");
 }
 
@@ -140,7 +166,10 @@ function youtubeID(url){
 try{
 let u=new URL(url);
 if(u.hostname.includes("youtu.be"))return u.pathname.substring(1);
-if(u.pathname.startsWith("/live/")||u.pathname.startsWith("/embed/")||u.pathname.startsWith("/shorts/"))return u.pathname.split("/")[2];
+if(u.pathname.startsWith("/live/")||
+u.pathname.startsWith("/embed/")||
+u.pathname.startsWith("/shorts/"))
+return u.pathname.split("/")[2];
 return u.searchParams.get("v");
 }catch(e){return null}
 }
@@ -148,12 +177,19 @@ return u.searchParams.get("v");
 function playChannel(name){
 let c=channels.find(x=>x.name===decodeURIComponent(name));
 if(!c)return;
-if(!c.url){alert("এই চ্যানেলের অনুমোদিত লাইভ লিংক এখনো যোগ করা হয়নি।");return;}
+
+if(!c.url){
+alert("এই চ্যানেলের লাইভ লিংক যোগ করা হয়নি।");
+return;
+}
 
 document.getElementById("playing").textContent="🔴 "+c.name;
+
 let v=document.getElementById("video");
 let yt=document.getElementById("yt");
-if(hls){hls.destroy();hls=null}
+
+if(hls){hls.destroy();hls=null;}
+
 yt.src="";
 yt.style.display="none";
 v.style.display="block";
@@ -162,6 +198,7 @@ v.removeAttribute("src");
 v.load();
 
 let id=youtubeID(c.url);
+
 if(id){
 v.style.display="none";
 yt.style.display="block";
@@ -175,11 +212,13 @@ hls=new Hls();
 hls.loadSource(c.url);
 hls.attachMedia(v);
 hls.on(Hls.Events.ERROR,(event,data)=>{
-if(data.fatal)alert("স্ট্রিম চালানো যাচ্ছে না।");
+if(data.fatal)alert("স্ট্রিম চালানো যাচ্ছে না। লিংক পরীক্ষা করুন।");
 });
 }else if(v.canPlayType("application/vnd.apple.mpegurl")){
 v.src=c.url;
-}else alert("HLS সমর্থিত নয়");
+}else{
+alert("HLS সমর্থিত নয়");
+}
 }else if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(c.url)){
 v.src=c.url;
 }else{
@@ -191,11 +230,22 @@ function addChannel(){
 let name=document.getElementById("channelName").value.trim();
 let url=document.getElementById("channelUrl").value.trim();
 let cat=document.getElementById("channelCat").value;
-if(!name||!url){alert("নাম ও লিংক দিন");return}
-if(!/^https?:\/\//i.test(url)){alert("সঠিক লিংক দিন");return}
+
+if(!name||!url){
+alert("নাম ও লিংক দিন");
+return;
+}
+
+if(!/^https?:\/\//i.test(url)){
+alert("সঠিক লিংক দিন");
+return;
+}
+
 channels.push({name,cat,url});
+
 document.getElementById("channelName").value="";
 document.getElementById("channelUrl").value="";
+
 renderTabs();
 render();
 alert("চ্যানেল যোগ হয়েছে");
