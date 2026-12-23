@@ -64,7 +64,7 @@ Live TV Streaming Platform
 
 <script>
 const list=[
-{name:"Somoy TV",cat:"বাংলাদেশ",logo:"সময়",url:""},
+{name:"Somoy TV",cat:"বাংলাদেশ",logo:"সময়",url:"QGd66yq0Qy8Q"},
 {name:"Jamuna TV",cat:"বাংলাদেশ",logo:"যমুনা",url:""},
 {name:"Channel 24",cat:"বাংলাদেশ",logo:"24",url:""},
 {name:"Independent TV",cat:"বাংলাদেশ",logo:"ITV",url:""},
@@ -81,8 +81,7 @@ let selected="সব";
 function render(){
 let q=document.getElementById("search").value.toLowerCase();
 let items=list.filter(c=>
-(selected==="সব"||c.cat===selected)&&
-c.name.toLowerCase().includes(q)
+(selected==="সব"||c.cat===s.name.toLowerCase().includes(q)
 );
 document.getElementById("channels").innerHTML=items.map((c,i)=>`
 <div class="channel" onclick="play('${c.name}')">
@@ -101,24 +100,24 @@ btn.classList.add("active");
 render();
 }
 
-function play(name){
-const c=list.find(x=>x.name===name);
-const v=document.getElementById("video");
-v.pause();
-v.removeAttribute("src");
-v.load();
-document.getElementById("now").innerText="▶ "+name;
-document.getElementById("message").innerText=
-c.url?"":"এই চ্যানেলের অনুমোদিত লাইভ স্ট্রিম এখনো যুক্ত করা হয়নি।";
-if(c.url){
-v.src=c.url;
-v.play().catch(()=>{});
-}
-window.scrollTo({top:0,behavior:"smooth"});
-}
 
-render();
-</script>
+function play(name){
+ const c=list.find(x=>x.name===name);
+ const v=document.getElementById("video");
+
+ if(!c || !c.url){
+  document.getElementById("message").innerText=
+  "লাইভ স্ট্রিম লিংক যুক্ত করা হয়নি";
+  return;
+ }
+
+ v.src=c.url;
+ v.load();
+ v.play();
+
+ document.getElementById("now").innerText="▶ "+name;
+ document.getElementById("message").innerText="";
+}
 </body>
 </html>
 
