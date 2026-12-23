@@ -1,1 +1,124 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f0f0f">
+<title>MR IPTV - Live TV</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f0f0f;color:white;font-family:Arial,sans-serif}
+header{background:#181818;padding:14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.logo{background:red;border-radius:12px;padding:9px;font-weight:bold;font-size:19px}
+.brand{font-size:21px;font-weight:bold}
+.search{margin-left:auto;width:42%;padding:11px;border:1px solid #555;border-radius:22px;background:#222;color:white}
+nav{display:flex;gap:10px;padding:13px;overflow-x:auto}
+nav button{background:#292929;color:white;border:0;padding:10px 18px;border-radius:20px;white-space:nowrap}
+nav button.active{background:white;color:black}
+h2{font-size:19px;margin:18px 14px}
+.player{margin:12px;background:#202020;border-radius:12px;overflow:hidden}
+video{width:100%;aspect-ratio:16/9;background:#000}
+#message{padding:16px;text-align:center;color:#bbb}
+#now{padding:0 15px 14px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;padding:12px}
+.channel{background:#202020;border-radius:12px;overflow:hidden;cursor:pointer}
+.channel:active{opacity:.7}
+.thumb{height:105px;background:#292929;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold}
+.thumb span{background:#e62117;padding:12px;border-radius:12px}
+.info{padding:10px}
+.info b{font-size:15px}
+.info small{display:block;color:#aaa;margin-top:5px}
+footer{text-align:center;color:#888;padding:25px;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">MR</div>
+<div class="brand">MR IPTV</div>
+<input class="search" id="search" placeholder="চ্যানেল খুঁজুন..." oninput="render()">
+</header>
+
+<nav>
+<button class="active" onclick="filter('সব',this)">সব</button>
+<button onclick="filter('বাংলাদেশ',this)">বাংলাদেশ</button>
+<button onclick="filter('আন্তর্জাতিক',this)">আন্তর্জাতিক</button>
+</nav>
+
+<h2>📺 এখন লাইভ টিভি</h2>
+
+<div class="player">
+<video id="video" controls playsinline></video>
+<div id="message">আপনার পছন্দের চ্যানেল নির্বাচন করুন</div>
+<div id="now">MR IPTV Player</div>
+</div>
+
+<h2>🇧🇩 বাংলাদেশের চ্যানেল</h2>
+<div class="grid" id="channels"></div>
+
+<footer>
+MR IPTV © 2026<br>
+Live TV Streaming Platform
+</footer>
+
+<script>
+const list=[
+{name:"Somoy TV",cat:"বাংলাদেশ",logo:"সময়",url:""},
+{name:"Jamuna TV",cat:"বাংলাদেশ",logo:"যমুনা",url:""},
+{name:"Channel 24",cat:"বাংলাদেশ",logo:"24",url:""},
+{name:"Independent TV",cat:"বাংলাদেশ",logo:"ITV",url:""},
+{name:"ATN Bangla",cat:"বাংলাদেশ",logo:"ATN",url:""},
+{name:"BTV",cat:"বাংলাদেশ",logo:"BTV",url:""},
+{name:"BBC News",cat:"আন্তর্জাতিক",logo:"BBC",url:""},
+{name:"Al Jazeera",cat:"আন্তর্জাতিক",logo:"AJ",url:""},
+{name:"DW News",cat:"আন্তর্জাতিক",logo:"DW",url:""},
+{name:"France 24",cat:"আন্তর্জাতিক",logo:"F24",url:""}
+];
+
+let selected="সব";
+
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let items=list.filter(c=>
+(selected==="সব"||c.cat===selected)&&
+c.name.toLowerCase().includes(q)
+);
+document.getElementById("channels").innerHTML=items.map((c,i)=>`
+<div class="channel" onclick="play('${c.name}')">
+<div class="thumb"><span>${c.logo}</span></div>
+<div class="info">
+<b>${c.name}</b>
+<small>● ${c.cat}</small>
+</div>
+</div>`).join("");
+}
+
+function filter(cat,btn){
+selected=cat;
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+render();
+}
+
+function play(name){
+const c=list.find(x=>x.name===name);
+const v=document.getElementById("video");
+v.pause();
+v.removeAttribute("src");
+v.load();
+document.getElementById("now").innerText="▶ "+name;
+document.getElementById("message").innerText=
+c.url?"":"এই চ্যানেলের অনুমোদিত লাইভ স্ট্রিম এখনো যুক্ত করা হয়নি।";
+if(c.url){
+v.src=c.url;
+v.play().catch(()=>{});
+}
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+render();
+</script>
+</body>
+</html>
+
