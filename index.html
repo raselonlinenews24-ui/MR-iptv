@@ -49,7 +49,10 @@ footer{text-align:center;color:#888;padding:25px;font-size:13px}
 <h2>📺 এখন লাইভ টিভি</h2>
 
 <div class="player">
-<video id="video" controls playsinline></video>
+<video id="video" controls playsinline></<iframe id="video"
+style="width:100%;aspect-ratio:16/9;border:0"
+allow="autoplay; encrypted-media; picture-in-picture"
+allowfullscreen></iframe>>
 <div id="message">আপনার পছন্দের চ্যানেল নির্বাচন করুন</div>
 <div id="now">MR IPTV Player</div>
 </div>
@@ -98,22 +101,21 @@ selected=cat;
 document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
 btn.classList.add("active");
 render();
-}
-
-
 function play(name){
  const c=list.find(x=>x.name===name);
  const v=document.getElementById("video");
 
  if(!c || !c.url){
   document.getElementById("message").innerText=
-  "লাইভ স্ট্রিম লিংক যুক্ত করা হয়নি";
+  "লাইভ পাওয়া যাচ্ছে না";
   return;
  }
 
- v.src=c.url;
- v.load();
- v.play();
+ v.src="https://www.youtube.com/embed/live_stream?channel="+c.url+"&autoplay=1";
+
+ document.getElementById("now").innerText="▶ "+name;
+ document.getElementById("message").innerText="";
+}
 
  document.getElementById("now").innerText="▶ "+name;
  document.getElementById("message").innerText="";
