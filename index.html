@@ -5,34 +5,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MR IPTV GLOBAL</title>
-
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0f0f0f;color:white;font-family:Arial,sans-serif}
-header{background:#181818;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{background:red;padding:14px;border-radius:14px;font-size:24px;font-weight:bold}
-.brand{font-size:22px;font-weight:bold}
-#search{background:#292929;color:white;border:1px solid #555;border-radius:25px;padding:13px;width:190px;font-size:15px}
-h2{font-size:21px;margin:22px 15px}
-.player{margin:15px;background:#202020;border-radius:16px;overflow:hidden}
+body{margin:0;background:#090d14;color:white;font-family:Arial,sans-serif}
+header{background:#151b26;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid #e50914}
+.logo{background:#e50914;padding:12px 16px;border-radius:12px;font-size:25px;font-weight:bold}
+.brand{font-size:19px;font-weight:bold}
+#search{width:100%;max-width:260px;padding:12px;border:1px solid #444;border-radius:25px;background:#242c39;color:white}
+h2{font-size:19px;margin:20px 14px}
+.player{margin:12px;background:#151b26;border-radius:15px;overflow:hidden;border:1px solid #303a4b}
 video{width:100%;aspect-ratio:16/9;background:#000;display:block}
-#message{text-align:center;color:#bbb;padding:12px}
-#now{padding:12px;font-size:18px;font-weight:bold}
-nav{padding:8px;display:flex;gap:7px;overflow-x:auto}
-button{background:#292929;color:white;border:0;padding:11px 15px;border-radius:20px;white-space:nowrap;cursor:pointer}
-.active{background:red}
+#message{padding:12px;text-align:center;color:#bbb}
+#now{padding:12px;font-weight:bold}
+nav{display:flex;gap:8px;padding:10px;overflow-x:auto}
+button{border:0;background:#252e3c;color:white;padding:11px 16px;border-radius:22px;cursor:pointer;white-space:nowrap}
+button.active{background:#e50914}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
-.card{background:#252525;border-radius:15px;overflow:hidden;cursor:pointer}
-.thumb{height:110px;display:flex;align-items:center;justify-content:center;background:#292929}
-.thumb span{background:#e51b16;padding:20px;border-radius:15px;font-size:23px;font-weight:bold}
+.card{background:#171f2b;border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid #303a4b}
+.thumb{height:105px;background:linear-gradient(135deg,#252e3c,#101722);display:flex;align-items:center;justify-content:center}
+.thumb span{background:#e50914;padding:17px;border-radius:12px;font-size:21px;font-weight:bold}
 .info{padding:12px}
-.info b{font-size:16px}
-.info small{display:block;color:#aaa;margin-top:8px}
-footer{text-align:center;color:#aaa;padding:25px}
+.info b{font-size:15px}
+.info small{display:block;color:#aaa;margin-top:7px}
+footer{text-align:center;color:#888;padding:25px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -45,7 +44,7 @@ footer{text-align:center;color:#aaa;padding:25px}
 
 <h2>📺 LIVE TV PLAYER</h2>
 
-<div class="player">
+<div class="player" id="playerBox">
  <video id="video" controls playsinline></video>
  <div id="message">আপনার পছন্দের চ্যানেল নির্বাচন করুন</div>
  <div id="now">MR IPTV PLAYER</div>
@@ -53,27 +52,25 @@ footer{text-align:center;color:#aaa;padding:25px}
 
 <h2>🌍 চ্যানেল বিভাগ</h2>
 <nav id="filters"></nav>
-
 <div class="grid" id="channels"></div>
 
-<footer>
-MR IPTV © 2026<br>
-GLOBAL LIVE TV PLATFORM
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<footer>MR IPTV © 2026<br>GLOBAL LIVE TV PLATFORM</footer>
 
 <script>
 const list=[
 
-// 🇧🇩 বাংলাদেশ
-{name:"Somoy TV",cat:"বাংলাদেশ",logo:"সময়",url:"https://www.somoynews.tv/tvtv"},
-{name:"Jamuna TV",cat:"বাংলাদেশ",logo:"যমুনা",url:"wfunh2wLL3A"},
+// TEST CHANNELS
+{name:"HLS TEST CHANNEL",cat:"বাংলাদেশ",logo:"HLS",url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",type:"hls"},
+{name:"YOUTUBE TEST CHANNEL",cat:"বাংলাদেশ",logo:"YT",url:"https://www.youtube.com/watch?v=aqz-KE-bpKQ",type:"youtube"},
+
+// বাংলাদেশ
+{name:"Somoy TV",cat:"বাংলাদেশ",logo:"সময়",url:""},
+{name:"Jamuna TV",cat:"বাংলাদেশ",logo:"যমুনা",url:""},
 {name:"Channel 24",cat:"বাংলাদেশ",logo:"24",url:""},
 {name:"Independent TV",cat:"বাংলাদেশ",logo:"ITV",url:""},
 {name:"ATN Bangla",cat:"বাংলাদেশ",logo:"ATN",url:""},
 {name:"ATN News",cat:"বাংলাদেশ",logo:"ATN N",url:""},
-{name:"BTV",cat:"বাংলাদেশ",logo:"BTV",url:"https://www.youtube.com/@BangladeshTelevision-BTV/streamsstreams"},
+{name:"BTV",cat:"বাংলাদেশ",logo:"BTV",url:""},
 {name:"BTV News",cat:"বাংলাদেশ",logo:"BTV N",url:""},
 {name:"NTV",cat:"বাংলাদেশ",logo:"NTV",url:""},
 {name:"RTV",cat:"বাংলাদেশ",logo:"RTV",url:""},
@@ -97,7 +94,7 @@ const list=[
 {name:"Duronto TV",cat:"বাংলাদেশ",logo:"DT",url:""},
 {name:"Gaan Bangla",cat:"বাংলাদেশ",logo:"GB",url:""},
 
-// 🇮🇳 ভারত
+// ভারত
 {name:"Star Jalsha",cat:"ভারত",logo:"SJ",url:""},
 {name:"Zee Bangla",cat:"ভারত",logo:"ZB",url:""},
 {name:"Colors Bangla",cat:"ভারত",logo:"CB",url:""},
@@ -127,7 +124,7 @@ const list=[
 {name:"National Geographic",cat:"ভারত",logo:"NAT GEO",url:""},
 {name:"Cartoon Network India",cat:"ভারত",logo:"CN",url:""},
 
-// ⚽ খেলাধুলা
+// খেলাধুলা
 {name:"T Sports",cat:"খেলাধুলা",logo:"TS",url:""},
 {name:"Star Sports 1",cat:"খেলাধুলা",logo:"STAR 1",url:""},
 {name:"Star Sports 2",cat:"খেলাধুলা",logo:"STAR 2",url:""},
@@ -148,17 +145,23 @@ const list=[
 {name:"DD Sports",cat:"খেলাধুলা",logo:"DD",url:""},
 {name:"Fox Sports",cat:"খেলাধুলা",logo:"FOX",url:""},
 {name:"SuperSport",cat:"খেলাধুলা",logo:"SUPER",url:""}
-
 ];
 
 let selected="সব";
 let hls=null;
+let currentFrame=null;
 
 function renderFilters(){
  const cats=["সব","বাংলাদেশ","ভারত","খেলাধুলা"];
  document.getElementById("filters").innerHTML=cats.map(cat=>
  `<button class="${selected===cat?'active':''}" onclick="filter('${cat}')">${cat}</button>`
  ).join("");
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,ch=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[ch]));
 }
 
 function render(){
@@ -170,65 +173,125 @@ function render(){
 
  document.getElementById("channels").innerHTML=items.map(c=>`
  <div class="card" onclick="play(${c.index})">
-  <div class="thumb"><span>${c.logo}</span></div>
+  <div class="thumb"><span>${escapeHTML(c.logo)}</span></div>
   <div class="info">
-   <b>${c.name}</b>
-   <small>● ${c.cat}</small>
+   <b>${escapeHTML(c.name)}</b>
+   <small>● ${escapeHTML(c.cat)}</small>
   </div>
  </div>`).join("");
 }
 
-function filter(cat){
- selected=cat;
- renderFilters();
- render();
+function stopPlayer(){
+ if(hls){hls.destroy();hls=null;}
+
+ if(currentFrame){
+  currentFrame.remove();
+  currentFrame=null;
+ }
+
+ const v=document.getElementById("video");
+ v.pause();
+ v.removeAttribute("src");
+ v.load();
+ v.style.display="block";
+ v.onerror=null;
+ v.onplaying=null;
+}
+
+function message(t){
+ document.getElementById("message").innerText=t;
+}
+
+function getYouTubeId(url){
+ try{
+  const u=new URL(url);
+  if(u.hostname==="youtu.be"||u.hostname.endsWith(".youtu.be"))
+   return u.pathname.slice(1).split("/")[0];
+
+  if(u.searchParams.get("v"))return u.searchParams.get("v");
+
+  const m=u.pathname.match(/\/(?:embed|live|shorts)\/([^/?]+)/);
+  return m?m[1]:null;
+ }catch(e){
+  return /^[a-zA-Z0-9_-]{11}$/.test(url)?url:null;
+ }
 }
 
 function play(index){
  const c=list[index];
  const v=document.getElementById("video");
 
- if(hls){hls.destroy();hls=null;}
- v.pause();
- v.removeAttribute("src");
- v.load();
-
+ stopPlayer();
  document.getElementById("now").innerText="▶ "+c.name;
+ document.getElementById("playerBox").scrollIntoView({behavior:"smooth"});
 
- if(!c.url){
-  document.getElementById("message").innerText=
-  "এই চ্যানেলের অনুমোদিত .m3u8 লিংক যোগ করতে হবে।";
+ if(!c.url||!c.url.trim()){
+  message("এই চ্যানেলের অনুমোদিত URL যোগ করা হয়নি।");
   return;
  }
 
- if(!c.url.includes(".m3u8")){
-  document.getElementById("message").innerText=
-  "সঠিক .m3u8 লিংক দিন।";
+ const url=c.url.trim();
+ message("ভিডিও লোড হচ্ছে...");
+
+ if(c.type==="youtube"||/youtube\.com|youtu\.be/i.test(url)){
+  const id=getYouTubeId(url);
+
+  if(!id){
+   message("সঠিক YouTube ভিডিও URL দিন।");
+   return;
+  }
+
+  const frame=document.createElement("iframe");
+  frame.id="youtubePlayer";
+  frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1";
+  frame.allow="autoplay; encrypted-media; picture-in-picture";
+  frame.allowFullscreen=true;
+  frame.style.cssText="width:100%;aspect-ratio:16/9;border:0;display:block;background:#000";
+
+  v.style.display="none";
+  v.parentNode.insertBefore(frame,v);
+  currentFrame=frame;
+  message("YouTube প্লেয়ার লোড হচ্ছে...");
   return;
  }
 
- document.getElementById("message").innerText="লাইভ লোড হচ্ছে...";
+ v.onplaying=()=>message("● ভিডিও চলছে");
+ v.onerror=()=>message("ভিডিও চালানো যায়নি। URL বা সার্ভার পরীক্ষা করুন।");
 
- if(v.canPlayType("application/vnd.apple.mpegurl")){
-  v.src=c.url;
- }else if(Hls.isSupported()){
-  hls=new Hls();
-  hls.loadSource(c.url);
-  hls.attachMedia(v);
-  hls.on(Hls.Events.ERROR,(event,data)=>{
-   if(data.fatal){
-    document.getElementById("message").innerText=
-    "স্ট্রিম চালানো যাচ্ছে না। লিংক পরীক্ষা করুন।";
-   }
-  });
+ if(/\.m3u8(?:$|[?#])/i.test(url)){
+  if(v.canPlayType("application/vnd.apple.mpegurl")){
+   v.src=url;
+   v.play().catch(()=>message("প্লে বাটনে চাপ দিন।"));
+  }else if(window.Hls&&Hls.isSupported()){
+   hls=new Hls();
+   hls.loadSource(url);
+   hls.attachMedia(v);
+
+   hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+    message("স্ট্রিম পাওয়া গেছে। ভিডিও চালু হচ্ছে...");
+    v.play().catch(()=>message("প্লে বাটনে চাপ দিন।"));
+   });
+
+   hls.on(Hls.Events.ERROR,(event,data)=>{
+    if(data.fatal){
+     message("স্ট্রিমে সমস্যা। URL, CORS বা সার্ভার পরীক্ষা করুন।");
+    }
+   });
+  }else{
+   message("এই ব্রাউজারে HLS সাপোর্ট নেই।");
+  }
+ }else if(/\.(mp4|webm|ogg)(?:$|[?#])/i.test(url)){
+  v.src=url;
+  v.play().catch(()=>message("প্লে বাটনে চাপ দিন।"));
  }else{
-  document.getElementById("message").innerText=
-  "এই ব্রাউজারে HLS সাপোর্ট নেই।";
-  return;
+  message("এই URL ফরম্যাট সাপোর্ট করে না।");
  }
+}
 
- v.play().catch(()=>{});
- document.querySelector(".player").scrollIntoView({behavior:"smooth"});
+function filter(cat){
+ selected=cat;
+ renderFilters();
+ render();
 }
 
 renderFilters();
