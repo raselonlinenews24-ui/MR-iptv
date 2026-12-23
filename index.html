@@ -6,8 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MR IPTV GLOBAL</title>
 
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-
 <style>
 *{box-sizing:border-box}
 body{
@@ -49,7 +47,7 @@ font-size:15px;
 color:#ff3347;
 margin:3px 0 10px
 }
-video,iframe{
+iframe{
 width:100%;
 aspect-ratio:16/9;
 background:#000;
@@ -173,14 +171,10 @@ font-size:11px
 
 <div class="player">
 <h3 id="playing">🔴 LIVE TV PLAYER</h3>
-
-<video id="video" controls playsinline></video>
-
 <iframe
 id="yt"
 allow="autoplay; encrypted-media; picture-in-picture"
-allowfullscreen
-style="display:none">
+allowfullscreen>
 </iframe>
 </div>
 
@@ -193,7 +187,6 @@ oninput="render()">
 <div class="tabs" id="tabs"></div>
 
 <div class="heading">📺 ALL LIVE CHANNELS</div>
-
 <div class="grid" id="grid"></div>
 
 <div class="add">
@@ -201,7 +194,7 @@ oninput="render()">
 
 <input id="channelName" placeholder="Channel Name">
 
-<input id="channelUrl" placeholder="M3U8 / YouTube Live URL">
+<input id="channelUrl" placeholder="YouTube Channel ID / Live URL">
 
 <select id="channelCat">
 <option>বাংলাদেশ</option>
@@ -226,7 +219,7 @@ const channels=[
 {name:"BTV Chattogram",cat:"বাংলাদেশ",url:""},
 {name:"সংসদ টিভি",cat:"বাংলাদেশ",url:""},
 {name:"Somoy TV",cat:"বাংলাদেশ",url:"https://www.youtube.com/@somoynews360/live"},
-{name:"Jamuna TV",cat:"বাংলাদেশ",url:"UCN6sm8iHiPd0cnoUardDAnw"},
+{name:"Jamuna TV",cat:"বাংলাদেশ",url:"https://www.youtube.com/channel/UCN6sm8iHiPd0cnoUardDAnw/live"},
 {name:"Channel 24",cat:"বাংলাদেশ",url:""},
 {name:"Ekattor TV",cat:"বাংলাদেশ",url:""},
 {name:"Independent TV",cat:"বাংলাদেশ",url:""},
@@ -267,7 +260,6 @@ const channels=[
 ];
 
 let category="সব";
-let hls=null;
 
 function escapeHTML(s){
 return String(s).replace(/[&<>"']/g,c=>({
@@ -329,14 +321,25 @@ ${c.cat==="খেলাধুলা"?"⚽":"📺"}
 
 }
 
-function youtubeID(url){
+function getVideoID(url){
+
+url=url.trim();
+
+if(/^[a-zA-Z0-9_-]{11}$/.test(url)){
+return url;
+}
 
 try{
 
 let u=new URL(url);
 
-if(u.hostname.includes("youtu.be"))
-return u.pathname.substring(1);
+if(u.hostname.includes("youtu.be")){
+return u.pathname.split("/")[1];
+}
+
+if(u.pathname.startsWith("/watch")){
+return u.searchParams.get("v");
+}
 
 if(
 u.pathname.startsWith("/live/")||
@@ -346,11 +349,9 @@ u.pathname.startsWith("/shorts/")
 return u.pathname.split("/")[2];
 }
 
-return u.searchParams.get("v");
+}catch(e){}
 
-}catch(e){
 return null;
-}
 
 }
 
@@ -362,90 +363,27 @@ x=>x.name===decodeURIComponent(name)
 
 if(!c)return;
 
-const v=document.getElementById("video");
 const yt=document.getElementById("yt");
 
 document.getElementById("playing").textContent=
 "🔴 "+c.name;
 
-if(hls){
-hls.destroy();
-hls=null;
-}
-
-yt.src="";
-yt.style.display="none";
-
-v.pause();
-v.removeAttribute("src");
-v.load();
-v.style.display="block";
-
 if(!c.url){
-alert("এই চ্যানেলের ভিডিও লিংক এখনো যোগ করা হয়নি।");
+yt.src="";
+alert("এই চ্যানেলের YouTube ভিডিও ID বা লাইভ URL যোগ করা হয়নি।");
 return;
 }
 
-const id=youtubeID(c.url);
+const id=getVideoID(c.url);
 
-if(id){
+if(!id){
+yt.src="";
+alert("সঠিক YouTube ভিডিও ID অথবা Live URL দিন।");
+return;
+}
 
-v.style.display="none";
-yt.style.display="block";
-
-yt.src=
-"https://www.youtube-nocookie.com/embed/"+
+yt.src="https://www.youtube-nocookie.com/embed/"+
 id+"?autoplay=1&playsinline=1";
-
-return;
-
-}
-
-if(/\.m3u8($|\?)/i.test(c.url)){
-
-if(Hls.isSupported()){
-
-hls=new Hls();
-
-hls.loadSource(c.url);
-hls.attachMedia(v);
-
-hls.on(Hls.Events.MANIFEST_PARSED,()=>{
-v.play().catch(()=>{});
-});
-
-hls.on(Hls.Events.ERROR,(event,data)=>{
-
-if(data.fatal){
-alert("ভিডিও চালানো যাচ্ছে না। লিংক বা সার্ভার পরীক্ষা করুন।");
-}
-
-});
-
-}else if(v.canPlayType("application/vnd.apple.mpegurl")){
-
-v.src=c.url;
-v.play().catch(()=>{});
-
-}else{
-
-alert("এই ব্রাউজারে HLS সাপোর্ট নেই।");
-
-}
-
-return;
-
-}
-
-if(/\.(mp4|webm|ogg)($|\?)/i.test(c.url)){
-
-v.src=c.url;
-v.play().catch(()=>{});
-return;
-
-}
-
-alert("এই লিংকটি সরাসরি ভিডিও স্ট্রিম নয়। অনুমোদিত ভিডিও লিংক দিন।");
 
 }
 
@@ -456,12 +394,12 @@ let url=document.getElementById("channelUrl").value.trim();
 let cat=document.getElementById("channelCat").value;
 
 if(!name||!url){
-alert("নাম ও লিংক দিন");
+alert("নাম ও YouTube ID / URL দিন");
 return;
 }
 
-if(!/^https?:\/\//i.test(url)){
-alert("সঠিক লিংক দিন");
+if(!getVideoID(url)){
+alert("সঠিক YouTube ID অথবা ভিডিও URL দিন");
 return;
 }
 
