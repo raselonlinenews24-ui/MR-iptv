@@ -23,11 +23,17 @@ button{border:0;background:#252e3c;color:white;padding:11px 16px;border-radius:2
 button.active{background:#e50914}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
 .card{background:#171f2b;border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid #303a4b}
-.thumb{height:105px;background:linear-gradient(135deg,#252e3c,#101722);display:flex;align-items:center;justify-content:center}
+.thumb{height:105px;background:linear-gradient(135deg,#252e3c,#101722);display:flex;align-items:center;justify-content:center;padding:8px}
 .thumb span{background:#e50914;padding:17px;border-radius:12px;font-size:21px;font-weight:bold}
+.thumb img{max-width:100%;max-height:90px;object-fit:contain}
 .info{padding:12px}
 .info b{font-size:15px}
 .info small{display:block;color:#aaa;margin-top:7px}
+.import-box{margin:12px;padding:15px;background:#151b26;border:1px solid #303a4b;border-radius:14px}
+.import-box h3{font-size:17px}
+.import-box input{width:100%;padding:12px;margin:5px 0 10px;border:1px solid #444;border-radius:8px;background:#242c39;color:white}
+.import-box button{background:#e50914;margin:4px 0}
+#importStatus{color:#bbb;font-size:13px;overflow-wrap:anywhere}
 footer{text-align:center;color:#888;padding:25px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
@@ -35,19 +41,31 @@ footer{text-align:center;color:#888;padding:25px}
 <body>
 
 <header>
- <div style="display:flex;align-items:center;gap:10px">
-  <div class="logo">MR</div>
-  <div class="brand">MR IPTV GLOBAL</div>
- </div>
- <input id="search" placeholder="চ্যানেল খুঁজুন..." oninput="render()">
+<div style="display:flex;align-items:center;gap:10px">
+<div class="logo">MR</div>
+<div class="brand">MR IPTV GLOBAL</div>
+</div>
+<input id="search" placeholder="চ্যানেল খুঁজুন..." oninput="render()">
 </header>
 
 <h2>📺 LIVE TV PLAYER</h2>
-
 <div class="player" id="playerBox">
- <video id="video" controls playsinline></video>
- <div id="message">আপনার পছন্দের চ্যানেল নির্বাচন করুন</div>
- <div id="now">MR IPTV PLAYER</div>
+<video id="video" controls playsinline></video>
+<div id="message">আপনার পছন্দের চ্যানেল নির্বাচন করুন</div>
+<div id="now">MR IPTV PLAYER</div>
+</div>
+
+<div class="import-box">
+<h3>📡 M3U Playlist Auto Import</h3>
+<input id="m3uUrl" placeholder="M3U Playlist URL দিন...">
+<button onclick="importM3U()">M3U LOAD করুন</button>
+<hr style="border-color:#303a4b;margin:18px 0">
+<h3>🔐 Xtream Codes Login</h3>
+<input id="xtServer" placeholder="Server URL (https://example.com:8080)">
+<input id="xtUser" placeholder="Username">
+<input id="xtPass" type="password" placeholder="Password">
+<button onclick="importXtream()">LOGIN ও চ্যানেল LOAD</button>
+<p id="importStatus">Playlist বা Xtream তথ্য দিয়ে চ্যানেল লোড করুন।</p>
 </div>
 
 <h2>🌍 চ্যানেল বিভাগ</h2>
@@ -58,7 +76,6 @@ footer{text-align:center;color:#888;padding:25px}
 
 <script>
 const list=[
-
 // TEST CHANNELS
 {name:"HLS TEST CHANNEL",cat:"বাংলাদেশ",logo:"HLS",url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",type:"hls"},
 {name:"YOUTUBE TEST CHANNEL",cat:"বাংলাদেশ",logo:"YT",url:"https://www.youtube.com/watch?v=aqz-KE-bpKQ",type:"youtube"},
@@ -151,17 +168,17 @@ let selected="সব";
 let hls=null;
 let currentFrame=null;
 
-function renderFilters(){
- const cats=["সব","বাংলাদেশ","ভারত","খেলাধুলা"];
- document.getElementById("filters").innerHTML=cats.map(cat=>
- `<button class="${selected===cat?'active':''}" onclick="filter('${cat}')">${cat}</button>`
- ).join("");
-}
-
 function escapeHTML(s){
  return String(s).replace(/[&<>"']/g,ch=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[ch]));
+}
+
+function renderFilters(){
+ const cats=["সব",...new Set(list.map(c=>c.cat))];
+ document.getElementById("filters").innerHTML=cats.map(cat=>
+ `<button class="${selected===cat?'active':''}" onclick="filter('${escapeHTML(cat)}')">${escapeHTML(cat)}</button>`
+ ).join("");
 }
 
 function render(){
@@ -170,25 +187,16 @@ function render(){
  (selected==="সব"||c.cat===selected)&&
  c.name.toLowerCase().includes(q)
  );
-
  document.getElementById("channels").innerHTML=items.map(c=>`
  <div class="card" onclick="play(${c.index})">
-  <div class="thumb"><span>${escapeHTML(c.logo)}</span></div>
-  <div class="info">
-   <b>${escapeHTML(c.name)}</b>
-   <small>● ${escapeHTML(c.cat)}</small>
-  </div>
+ <div class="thumb">${c.logoUrl?`<img src="${escapeHTML(c.logoUrl)}" alt="">`:`<span>${escapeHTML(c.logo)}</span>`}</div>
+ <div class="info"><b>${escapeHTML(c.name)}</b><small>● ${escapeHTML(c.cat)}</small></div>
  </div>`).join("");
 }
 
 function stopPlayer(){
  if(hls){hls.destroy();hls=null;}
-
- if(currentFrame){
-  currentFrame.remove();
-  currentFrame=null;
- }
-
+ if(currentFrame){currentFrame.remove();currentFrame=null;}
  const v=document.getElementById("video");
  v.pause();
  v.removeAttribute("src");
@@ -202,14 +210,16 @@ function message(t){
  document.getElementById("message").innerText=t;
 }
 
+function importStatus(t){
+ document.getElementById("importStatus").innerText=t;
+}
+
 function getYouTubeId(url){
  try{
   const u=new URL(url);
   if(u.hostname==="youtu.be"||u.hostname.endsWith(".youtu.be"))
    return u.pathname.slice(1).split("/")[0];
-
   if(u.searchParams.get("v"))return u.searchParams.get("v");
-
   const m=u.pathname.match(/\/(?:embed|live|shorts)\/([^/?]+)/);
   return m?m[1]:null;
  }catch(e){
@@ -219,8 +229,8 @@ function getYouTubeId(url){
 
 function play(index){
  const c=list[index];
+ if(!c)return;
  const v=document.getElementById("video");
-
  stopPlayer();
  document.getElementById("now").innerText="▶ "+c.name;
  document.getElementById("playerBox").scrollIntoView({behavior:"smooth"});
@@ -235,19 +245,14 @@ function play(index){
 
  if(c.type==="youtube"||/youtube\.com|youtu\.be/i.test(url)){
   const id=getYouTubeId(url);
-
-  if(!id){
-   message("সঠিক YouTube ভিডিও URL দিন।");
-   return;
-  }
-
+  if(!id){message("সঠিক YouTube ভিডিও URL দিন।");return;}
   const frame=document.createElement("iframe");
   frame.id="youtubePlayer";
-  frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1";
+  frame.src="https://www.youtube.com/embed/"+encodeURIComponent(id)+"?autoplay=1&playsinline=1";
   frame.allow="autoplay; encrypted-media; picture-in-picture";
   frame.allowFullscreen=true;
+  frame.referrerPolicy="strict-origin-when-cross-origin";
   frame.style.cssText="width:100%;aspect-ratio:16/9;border:0;display:block;background:#000";
-
   v.style.display="none";
   v.parentNode.insertBefore(frame,v);
   currentFrame=frame;
@@ -257,6 +262,157 @@ function play(index){
 
  v.onplaying=()=>message("● ভিডিও চলছে");
  v.onerror=()=>message("ভিডিও চালানো যায়নি। URL বা সার্ভার পরীক্ষা করুন।");
+
+ if(/\.m3u8(?:$|[?#])/i.test(url)){
+  if(v.canPlayType("application/vnd.apple.mpegurl")){
+   v.src=url;
+   v.play().catch(()=>message("প্লে বাটনে চাপ দিন।"));
+  }else if(window.Hls&&Hls.isSupported()){
+   hls=new Hls();
+   hls.loadSource(url);
+   hls.attachMedia(v);
+   hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+    message("স্ট্রিম পাওয়া গেছে। ভিডিও চালু হচ্ছে...");
+    v.play().catch(()=>message("প্লে বাটনে চাপ দিন।"));
+   });
+   hls.on(Hls.Events.ERROR,(event,data)=>{
+    if(data.fatal)message("স্ট্রিমে সমস্যা। URL, CORS বা সার্ভার পরীক্ষা করুন।");
+   });
+  }else{
+   message("এই ব্রাউজারে HLS সাপোর্ট নেই।");
+  }
+ }else if(/\.(mp4|webm|ogg)(?:$|[?#])/i.test(url)){
+  v.src=url;
+  v.play().catch(()=>message("প্লে বাটনে চাপ দিন।"));
+ }else{
+  message("এই URL ফরম্যাট সরাসরি চালানো যাচ্ছে না। HLS বা সমর্থিত ভিডিও URL দিন।");
+ }
+}
+
+function filter(cat){
+ selected=cat;
+ renderFilters();
+ render();
+}
+
+// M3U PLAYLIST IMPORT
+async function importM3U(){
+ const playlistUrl=document.getElementById("m3uUrl").value.trim();
+ if(!playlistUrl){importStatus("M3U URL দিন।");return;}
+ if(!/^https?:\/\//i.test(playlistUrl)){importStatus("সঠিক HTTP বা HTTPS URL দিন।");return;}
+ importStatus("প্লেলিস্ট লোড হচ্ছে...");
+ try{
+  const response=await fetch(playlistUrl);
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const data=await response.text();
+  if(!data.trim().startsWith("#EXTM3U"))throw new Error("সঠিক M3U Playlist নয়");
+
+  const lines=data.split(/\r?\n/);
+  let info=null,added=0;
+  const imported=[];
+
+  for(const raw of lines){
+   const line=raw.trim();
+   if(line.startsWith("#EXTINF:")){
+    info=line;
+   }else if(line&&!line.startsWith("#")&&info){
+    const name=(info.split(",").pop()||"Unknown Channel").trim();
+    const logo=(info.match(/tvg-logo=["']([^"']*)["']/i)||[])[1]||"";
+    const cat=(info.match(/group-title=["']([^"']*)["']/i)||[])[1]||"অন্যান্য";
+    let stream=line;
+    try{stream=new URL(line,playlistUrl).href;}catch(e){}
+    imported.push({
+     name:name,
+     cat:cat,
+     logo:logo?"TV":name.slice(0,8),
+     logoUrl:logo,
+     url:stream,
+     type:"auto"
+    });
+    added++;
+    info=null;
+   }
+  }
+
+  if(!added)throw new Error("প্লেলিস্টে কোনো চ্যানেল পাওয়া যায়নি");
+  list.push(...imported);
+  renderFilters();
+  render();
+  importStatus(added+"টি চ্যানেল যুক্ত হয়েছে।");
+ }catch(e){
+  importStatus("লোড হয়নি: "+e.message+"। CORS বা সার্ভার বাধা থাকতে পারে।");
+ }
+}
+
+// XTREAM CODES IMPORT
+async function importXtream(){
+ const server=document.getElementById("xtServer").value.trim().replace(/\/+$/,"");
+ const user=document.getElementById("xtUser").value.trim();
+ const pass=document.getElementById("xtPass").value.trim();
+
+ if(!server||!user||!pass){
+  importStatus("Server URL, Username ও Password দিন।");
+  return;
+ }
+ if(!/^https?:\/\//i.test(server)){
+  importStatus("Server URL অবশ্যই http:// অথবা https:// দিয়ে শুরু হবে।");
+  return;
+ }
+
+ importStatus("Xtream সার্ভার থেকে চ্যানেল আনা হচ্ছে...");
+ try{
+  const api=server+"/player_api.php?username="+encodeURIComponent(user)+"&password="+encodeURIComponent(pass);
+  const response=await fetch(api);
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const auth=await response.json();
+
+  if(!auth.user_info||Number(auth.user_info.auth)!==1)
+   throw new Error("Login তথ্য সঠিক নয়");
+
+  const [categoryResponse,streamsResponse]=await Promise.all([
+   fetch(api+"&action=get_live_categories"),
+   fetch(api+"&action=get_live_streams")
+  ]);
+
+  if(!categoryResponse.ok||!streamsResponse.ok)
+   throw new Error("চ্যানেল বা ক্যাটাগরি লিস্ট পাওয়া যায়নি");
+
+  const categories=await categoryResponse.json();
+  const streams=await streamsResponse.json();
+
+  if(!Array.isArray(streams))throw new Error("সার্ভার চ্যানেল লিস্ট দেয়নি");
+
+  const imported=[];
+  streams.forEach(ch=>{
+   if(!ch.stream_id)return;
+   const category=(categories||[]).find(x=>String(x.category_id)===String(ch.category_id));
+   const categoryName=category?category.category_name:"Xtream TV";
+   imported.push({
+    name:ch.name||"Live Channel",
+    cat:categoryName,
+    logo:ch.name||"IPTV",
+    logoUrl:ch.stream_icon||"",
+    url:server+"/live/"+encodeURIComponent(user)+"/"+encodeURIComponent(pass)+"/"+encodeURIComponent(ch.stream_id)+".m3u8",
+    type:"hls"
+   });
+  });
+
+  if(!imported.length)throw new Error("কোনো Live TV চ্যানেল পাওয়া যায়নি");
+  list.push(...imported);
+  renderFilters();
+  render();
+  importStatus(imported.length+"টি Xtream চ্যানেল যুক্ত হয়েছে।");
+ }catch(e){
+  importStatus("লোড হয়নি: "+e.message+"। CORS, API বা সার্ভার বাধা থাকতে পারে।");
+ }
+}
+
+renderFilters();
+render();
+</script>
+</body>
+</html>
+
 
  if(/\.m3u8(?:$|[?#])/i.test(url)){
   if(v.canPlayType("application/vnd.apple.mpegurl")){
