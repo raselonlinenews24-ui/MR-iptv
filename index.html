@@ -4,39 +4,164 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MR IPTV GLOBAL</title>
+<title>MR IPTV ভোলা/title>
+
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d14;color:#fff;font-family:Arial,sans-serif}
-header{padding:15px;background:#111722;border-bottom:2px solid #e50914;text-align:center}
-.logo{font-size:27px;font-weight:bold;color:#f52235}
+body{
+margin:0;
+background:#090d14;
+color:#fff;
+font-family:Arial,sans-serif
+}
+header{
+padding:15px;
+background:#111722;
+border-bottom:2px solid #e50914;
+text-align:center
+}
+.logo{
+font-size:27px;
+font-weight:bold;
+color:#f52235
+}
 .logo span{color:white}
-header p{font-size:11px;color:#aaa;margin:5px 0 0}
-.container{max-width:1100px;margin:auto;padding:12px}
-.player{background:#151c28;border:1px solid #263244;border-radius:9px;padding:10px}
-.player h3{font-size:15px;color:#ff3347;margin:3px 0 10px}
-video,iframe{width:100%;aspect-ratio:16/9;background:#000;border:0;border-radius:5px}
-.search{width:100%;padding:13px;background:#151c28;color:white;border:1px solid #344154;border-radius:7px;margin:13px 0}
-.tabs{display:flex;gap:7px;overflow-x:auto;padding:4px 0 12px}
-.tabs button{white-space:nowrap;background:#202b3b;color:#fff;border:0;padding:10px 16px;border-radius:5px}
+header p{
+font-size:11px;
+color:#aaa;
+margin:5px 0 0
+}
+.container{
+max-width:1100px;
+margin:auto;
+padding:12px
+}
+.player{
+background:#151c28;
+border:1px solid #263244;
+border-radius:9px;
+padding:10px
+}
+.player h3{
+font-size:15px;
+color:#ff3347;
+margin:3px 0 10px
+}
+video,iframe{
+width:100%;
+aspect-ratio:16/9;
+background:#000;
+border:0;
+border-radius:5px
+}
+.search{
+width:100%;
+padding:13px;
+background:#151c28;
+color:white;
+border:1px solid #344154;
+border-radius:7px;
+margin:13px 0
+}
+.tabs{
+display:flex;
+gap:7px;
+overflow-x:auto;
+padding:4px 0 12px
+}
+.tabs button{
+white-space:nowrap;
+background:#202b3b;
+color:#fff;
+border:0;
+padding:10px 16px;
+border-radius:5px
+}
 .tabs button.active{background:#e50914}
-.heading{font-size:16px;font-weight:bold;margin:8px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card{background:#151c28;border:1px solid #29364a;border-radius:7px;min-height:83px;display:flex;align-items:center;padding:11px;gap:10px;cursor:pointer}
+.heading{
+font-size:16px;
+font-weight:bold;
+margin:8px 0 12px
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px
+}
+.card{
+background:#151c28;
+border:1px solid #29364a;
+border-radius:7px;
+min-height:83px;
+display:flex;
+align-items:center;
+padding:11px;
+gap:10px;
+cursor:pointer
+}
 .card:active{border-color:#e50914}
-.icon{width:42px;height:42px;border-radius:7px;background:#242f42;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.icon{
+width:42px;
+height:42px;
+border-radius:7px;
+background:#242f42;
+display:grid;
+place-items:center;
+font-size:22px;
+flex-shrink:0
+}
 .card b{font-size:13px}
-.card small{display:block;color:#9ba9bd;font-size:11px;margin-top:5px}
-.live{color:#ff4050;font-size:10px;margin-top:5px}
-.add{background:#151c28;border:1px solid #29364a;border-radius:8px;padding:13px;margin-top:20px}
+.card small{
+display:block;
+color:#9ba9bd;
+font-size:11px;
+margin-top:5px
+}
+.live{
+color:#ff4050;
+font-size:10px;
+margin-top:5px
+}
+.add{
+background:#151c28;
+border:1px solid #29364a;
+border-radius:8px;
+padding:13px;
+margin-top:20px
+}
 .add h3{font-size:15px}
-.add input,.add select{width:100%;padding:12px;background:#090d14;color:#fff;border:1px solid #344154;border-radius:6px;margin:5px 0}
-.add button{width:100%;padding:12px;background:#e50914;color:#fff;border:0;border-radius:6px;margin-top:7px}
-footer{text-align:center;padding:22px;color:#75849a;font-size:11px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.add input,.add select{
+width:100%;
+padding:12px;
+background:#090d14;
+color:#fff;
+border:1px solid #344154;
+border-radius:6px;
+margin:5px 0
+}
+.add button{
+width:100%;
+padding:12px;
+background:#e50914;
+color:#fff;
+border:0;
+border-radius:6px;
+margin-top:7px
+}
+footer{
+text-align:center;
+padding:22px;
+color:#75849a;
+font-size:11px
+}
+@media(min-width:650px){
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -48,21 +173,36 @@ footer{text-align:center;padding:22px;color:#75849a;font-size:11px}
 
 <div class="player">
 <h3 id="playing">🔴 LIVE TV PLAYER</h3>
+
 <video id="video" controls playsinline></video>
-<iframe id="yt" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="display:none"></iframe>
+
+<iframe
+id="yt"
+allow="autoplay; encrypted-media; picture-in-picture"
+allowfullscreen
+style="display:none">
+</iframe>
 </div>
 
-<input class="search" id="search" placeholder="🔍 চ্যানেল খুঁজুন..." oninput="render()">
+<input
+class="search"
+id="search"
+placeholder="🔍 চ্যানেল খুঁজুন..."
+oninput="render()">
 
 <div class="tabs" id="tabs"></div>
 
 <div class="heading">📺 ALL LIVE CHANNELS</div>
+
 <div class="grid" id="grid"></div>
 
 <div class="add">
 <h3>➕ ADD YOUR CHANNEL</h3>
+
 <input id="channelName" placeholder="Channel Name">
+
 <input id="channelUrl" placeholder="M3U8 / YouTube Live URL">
+
 <select id="channelCat">
 <option>বাংলাদেশ</option>
 <option>ভারত</option>
@@ -70,17 +210,21 @@ footer{text-align:center;padding:22px;color:#75849a;font-size:11px}
 <option>আন্তর্জাতিক</option>
 <option>অন্যান্য</option>
 </select>
+
 <button onclick="addChannel()">ADD CHANNEL</button>
 </div>
 
 <footer>MR IPTV GLOBAL © 2026</footer>
+
 </div>
 
 <script>
+
 const channels=[
-{name:"BTV",cat:"বাংলাদেশ",url:"https://www.btvlive.gov.bd/"},
-{name:"BTV Chattogram",cat:"বাংলাদেশ",url:"https://www.btvlive.gov.bd/"},
-{name:"সংসদ টিভি",cat:"বাংলাদেশ",url:"https://www.btvlive.gov.bd/"},
+
+{name:"BTV",cat:"বাংলাদেশ",url:""},
+{name:"BTV Chattogram",cat:"বাংলাদেশ",url:""},
+{name:"সংসদ টিভি",cat:"বাংলাদেশ",url:""},
 {name:"Somoy TV",cat:"বাংলাদেশ",url:"https://www.youtube.com/@somoynews360/live"},
 {name:"Jamuna TV",cat:"বাংলাদেশ",url:"https://www.youtube.com/@JamunaTVbd/live"},
 {name:"Channel 24",cat:"বাংলাদেশ",url:""},
@@ -119,6 +263,7 @@ const channels=[
 {name:"BBC News",cat:"আন্তর্জাতিক",url:""},
 {name:"CNN",cat:"আন্তর্জাতিক",url:""},
 {name:"DW News",cat:"আন্তর্জাতিক",url:""}
+
 ];
 
 let category="সব";
@@ -126,16 +271,27 @@ let hls=null;
 
 function escapeHTML(s){
 return String(s).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",
-'"':"&quot;","'":"&#39;"
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
 }[c]));
 }
 
 function renderTabs(){
+
 let cats=["সব",...new Set(channels.map(c=>c.cat))];
-document.getElementById("tabs").innerHTML=cats.map(c=>
-`<button class="${category===c?"active":""}" onclick="setCategory('${encodeURIComponent(c)}')">${escapeHTML(c)}</button>`
-).join("");
+
+document.getElementById("tabs").innerHTML=
+cats.map(c=>`
+<button
+class="${category===c?"active":""}"
+onclick="setCategory('${encodeURIComponent(c)}')">
+${escapeHTML(c)}
+</button>
+`).join("");
+
 }
 
 function setCategory(c){
@@ -145,88 +301,156 @@ render();
 }
 
 function render(){
+
 let q=document.getElementById("search").value.toLowerCase();
+
 let data=channels.filter(c=>
 (category==="সব"||c.cat===category)&&
 c.name.toLowerCase().includes(q)
 );
 
-document.getElementById("grid").innerHTML=data.map(c=>`
-<div class="card" onclick="playChannel('${encodeURIComponent(c.name)}')">
-<div class="icon">${c.cat==="খেলাধুলা"?"⚽":"📺"}</div>
+document.getElementById("grid").innerHTML=
+data.map(c=>`
+<div class="card"
+onclick="playChannel('${encodeURIComponent(c.name)}')">
+
+<div class="icon">
+${c.cat==="খেলাধুলা"?"⚽":"📺"}
+</div>
+
 <div>
 <b>${escapeHTML(c.name)}</b>
 <small>${escapeHTML(c.cat)}</small>
 <div class="live">● LIVE TV</div>
 </div>
-</div>`).join("");
+
+</div>
+`).join("");
+
 }
 
 function youtubeID(url){
+
 try{
+
 let u=new URL(url);
-if(u.hostname.includes("youtu.be"))return u.pathname.substring(1);
-if(u.pathname.startsWith("/live/")||
+
+if(u.hostname.includes("youtu.be"))
+return u.pathname.substring(1);
+
+if(
+u.pathname.startsWith("/live/")||
 u.pathname.startsWith("/embed/")||
-u.pathname.startsWith("/shorts/"))
+u.pathname.startsWith("/shorts/")
+){
 return u.pathname.split("/")[2];
+}
+
 return u.searchParams.get("v");
-}catch(e){return null}
+
+}catch(e){
+return null;
+}
+
 }
 
 function playChannel(name){
-let c=channels.find(x=>x.name===decodeURIComponent(name));
+
+const c=channels.find(
+x=>x.name===decodeURIComponent(name)
+);
+
 if(!c)return;
 
-if(!c.url){
-alert("এই চ্যানেলের লাইভ লিংক যোগ করা হয়নি।");
-return;
+const v=document.getElementById("video");
+const yt=document.getElementById("yt");
+
+document.getElementById("playing").textContent=
+"🔴 "+c.name;
+
+if(hls){
+hls.destroy();
+hls=null;
 }
-
-document.getElementById("playing").textContent="🔴 "+c.name;
-
-let v=document.getElementById("video");
-let yt=document.getElementById("yt");
-
-if(hls){hls.destroy();hls=null;}
 
 yt.src="";
 yt.style.display="none";
-v.style.display="block";
+
 v.pause();
 v.removeAttribute("src");
 v.load();
+v.style.display="block";
 
-let id=youtubeID(c.url);
-
-if(id){
-v.style.display="none";
-yt.style.display="block";
-yt.src="https://www.youtube.com/embed/"+id+"?autoplay=1&playsinline=1";
+if(!c.url){
+alert("এই চ্যানেলের ভিডিও লিংক এখনো যোগ করা হয়নি।");
 return;
 }
 
-if(c.url.includes(".m3u8")){
+const id=youtubeID(c.url);
+
+if(id){
+
+v.style.display="none";
+yt.style.display="block";
+
+yt.src=
+"https://www.youtube-nocookie.com/embed/"+
+id+"?autoplay=1&playsinline=1";
+
+return;
+
+}
+
+if(/\.m3u8($|\?)/i.test(c.url)){
+
 if(Hls.isSupported()){
+
 hls=new Hls();
+
 hls.loadSource(c.url);
 hls.attachMedia(v);
-hls.on(Hls.Events.ERROR,(event,data)=>{
-if(data.fatal)alert("স্ট্রিম চালানো যাচ্ছে না। লিংক পরীক্ষা করুন।");
+
+hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+v.play().catch(()=>{});
 });
+
+hls.on(Hls.Events.ERROR,(event,data)=>{
+
+if(data.fatal){
+alert("ভিডিও চালানো যাচ্ছে না। লিংক বা সার্ভার পরীক্ষা করুন।");
+}
+
+});
+
 }else if(v.canPlayType("application/vnd.apple.mpegurl")){
+
 v.src=c.url;
+v.play().catch(()=>{});
+
 }else{
-alert("HLS সমর্থিত নয়");
+
+alert("এই ব্রাউজারে HLS সাপোর্ট নেই।");
+
 }
-}else if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(c.url)){
+
+return;
+
+}
+
+if(/\.(mp4|webm|ogg)($|\?)/i.test(c.url)){
+
 v.src=c.url;
-}else{
-window.open(c.url,"_blank");
+v.play().catch(()=>{});
+return;
+
 }
+
+alert("এই লিংকটি সরাসরি ভিডিও স্ট্রিম নয়। অনুমোদিত ভিডিও লিংক দিন।");
+
 }
 
 function addChannel(){
+
 let name=document.getElementById("channelName").value.trim();
 let url=document.getElementById("channelUrl").value.trim();
 let cat=document.getElementById("channelCat").value;
@@ -248,11 +472,15 @@ document.getElementById("channelUrl").value="";
 
 renderTabs();
 render();
+
 alert("চ্যানেল যোগ হয়েছে");
+
 }
 
 renderTabs();
 render();
+
 </script>
+
 </body>
 </html>
