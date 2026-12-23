@@ -3,455 +3,209 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MR IPTV GLOBAL</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d14;color:white;font-family:Arial,sans-serif}
-header{background:#151b26;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid #e50914}
-.logo{background:#e50914;padding:12px 16px;border-radius:12px;font-size:25px;font-weight:bold}
-.brand{font-size:19px;font-weight:bold}
-#search{width:100%;max-width:260px;padding:12px;border:1px solid #444;border-radius:25px;background:#242c39;color:white}
-h2{font-size:19px;margin:20px 14px}
-.player{margin:12px;background:#151b26;border-radius:15px;overflow:hidden;border:1px solid #303a4b}
-video{width:100%;aspect-ratio:16/9;background:#000;display:block}
-#message{padding:12px;text-align:center;color:#bbb}
-#now{padding:12px;font-weight:bold}
-nav{display:flex;gap:8px;padding:10px;overflow-x:auto}
-button{border:0;background:#252e3c;color:white;padding:11px 16px;border-radius:22px;cursor:pointer;white-space:nowrap}
-button.active{background:#e50914}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
-.card{background:#171f2b;border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid #303a4b}
-.thumb{height:105px;background:linear-gradient(135deg,#252e3c,#101722);display:flex;align-items:center;justify-content:center;padding:8px}
-.thumb span{background:#e50914;padding:17px;border-radius:12px;font-size:21px;font-weight:bold}
-.thumb img{max-width:100%;max-height:90px;object-fit:contain}
-.info{padding:12px}
-.info b{font-size:15px}
-.info small{display:block;color:#aaa;margin-top:7px}
-.import-box{margin:12px;padding:15px;background:#151b26;border:1px solid #303a4b;border-radius:14px}
-.import-box h3{font-size:17px}
-.import-box input{width:100%;padding:12px;margin:5px 0 10px;border:1px solid #444;border-radius:8px;background:#242c39;color:white}
-.import-box button{background:#e50914;margin:4px 0}
-#importStatus{color:#bbb;font-size:13px;overflow-wrap:anywhere}
-footer{text-align:center;color:#888;padding:25px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+body{margin:0;background:#080d17;color:#fff;font-family:Arial,sans-serif}
+header{background:#111a2b;padding:18px;text-align:center;border-bottom:2px solid #e50914}
+.logo{font-size:26px;font-weight:bold;color:#ff2535}
+.logo span{color:white}
+.sub{font-size:12px;color:#aaa;margin-top:5px}
+.container{max-width:1100px;margin:auto;padding:14px}
+.playerbox{background:#111827;border-radius:12px;padding:10px}
+.player-title{font-weight:bold;margin:5px 0 12px;color:#ff4757}
+video,iframe{width:100%;aspect-ratio:16/9;background:#000;border:0;border-radius:8px}
+.controls{display:flex;gap:8px;margin:15px 0}
+input,select{background:#172235;color:white;border:1px solid #34445c;padding:12px;border-radius:7px;min-width:0}
+input{flex:1}
+button{background:#e50914;color:white;border:0;padding:11px 15px;border-radius:7px;cursor:pointer}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
+.categories button{white-space:nowrap;background:#172235}
+.categories button.active{background:#e50914}
+.section-title{font-size:18px;margin:18px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px}
+.channel{background:#131e30;border:1px solid #24334a;border-radius:10px;padding:14px 8px;text-align:center;cursor:pointer;min-height:95px}
+.channel:hover{border-color:#ff3545;background:#1c2b42}
+.tv{font-size:27px;margin-bottom:8px}
+.channel p{font-size:13px;margin:0}
+.channel small{display:block;color:#9aa8bc;margin-top:5px}
+.addbox{background:#111827;padding:15px;border-radius:10px;margin-top:22px}
+.addbox input,.addbox select{width:100%;margin:6px 0}
+.addbox button{width:100%;margin-top:7px}
+footer{text-align:center;color:#8491a5;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
-
 <header>
-<div style="display:flex;align-items:center;gap:10px">
-<div class="logo">MR</div>
-<div class="brand">MR IPTV GLOBAL</div>
-</div>
-<input id="search" placeholder="চ্যানেল খুঁজুন..." oninput="render()">
+<div class="logo">MR <span>IPTV GLOBAL</span></div>
+<div class="sub">BANGLADESH • SPORTS • WORLD TV</div>
 </header>
 
-<h2>📺 LIVE TV PLAYER</h2>
-<div class="player" id="playerBox">
+<div class="container">
+<div class="playerbox">
+<div class="player-title" id="nowPlaying">একটি চ্যানেল নির্বাচন করুন</div>
 <video id="video" controls playsinline></video>
-<div id="message">আপনার পছন্দের চ্যানেল নির্বাচন করুন</div>
-<div id="now">MR IPTV PLAYER</div>
+<iframe id="youtube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="display:none"></iframe>
 </div>
 
-<div class="import-box">
-<h3>📡 M3U Playlist Auto Import</h3>
-<input id="m3uUrl" placeholder="M3U Playlist URL দিন...">
-<button onclick="importM3U()">M3U LOAD করুন</button>
-<hr style="border-color:#303a4b;margin:18px 0">
-<h3>🔐 Xtream Codes Login</h3>
-<input id="xtServer" placeholder="Server URL (https://example.com:8080)">
-<input id="xtUser" placeholder="Username">
-<input id="xtPass" type="password" placeholder="Password">
-<button onclick="importXtream()">LOGIN ও চ্যানেল LOAD</button>
-<p id="importStatus">Playlist বা Xtream তথ্য দিয়ে চ্যানেল লোড করুন।</p>
+<div class="controls">
+<input id="search" placeholder="চ্যানেল খুঁজুন..." oninput="render()">
 </div>
 
-<h2>🌍 চ্যানেল বিভাগ</h2>
-<nav id="filters"></nav>
+<div class="categories" id="categories"></div>
+<div class="section-title">📺 সকল লাইভ চ্যানেল</div>
 <div class="grid" id="channels"></div>
 
-<footer>MR IPTV © 2026<br>GLOBAL LIVE TV PLATFORM</footer>
+<div class="addbox">
+<h3>➕ নতুন চ্যানেল যোগ করুন</h3>
+<input id="newName" placeholder="চ্যানেলের নাম">
+<input id="newUrl" placeholder="M3U8 অথবা YouTube Live URL">
+<select id="newCat">
+<option>বাংলাদেশ</option>
+<option>স্পোর্টস</option>
+<option>নিউজ</option>
+<option>আন্তর্জাতিক</option>
+<option>বিনোদন</option>
+<option>অন্যান্য</option>
+</select>
+<button onclick="addChannel()">চ্যানেল যোগ করুন</button>
+</div>
+
+<footer>© 2026 MR IPTV GLOBAL | All Rights Reserved</footer>
+</div>
 
 <script>
-const list=[const list = [
-];
-// TEST CHANNELS
-{name:"HLS TEST CHANNEL",cat:"বাংলাদেশ",logo:"HLS",url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",type:"hls"},
-{name:"YOUTUBE TEST CHANNEL",cat:"বাংলাদেশ",logo:"YT",url:"https://www.youtube.com/watch?v=aqz-KE-bpKQ",type:"youtube"},
+const list=[
+{name:"BTV",cat:"বাংলাদেশ",url:"https://www.btvlive.gov.bd/"},
+{name:"BTV News",cat:"বাংলাদেশ",url:"https://www.btvlive.gov.bd/"},
+{name:"BTV Chattogram",cat:"বাংলাদেশ",url:"https://www.btvlive.gov.bd/"},
+{name:"সংসদ টেলিভিশন",cat:"বাংলাদেশ",url:"https://www.btvlive.gov.bd/"},
+{name:"Jamuna TV",cat:"বাংলাদেশ",url:"https://www.youtube.com/@JamunaTVbd/live"},
+{name:"Somoy TV",cat:"বাংলাদেশ",url:"https://www.youtube.com/@somoynews360/live"},
+{name:"Channel 24",cat:"বাংলাদেশ",url:""},
+{name:"Ekattor TV",cat:"বাংলাদেশ",url:""},
+{name:"Independent TV",cat:"বাংলাদেশ",url:""},
+{name:"DBC News",cat:"বাংলাদেশ",url:""},
+{name:"ATN News",cat:"বাংলাদেশ",url:""},
+{name:"News24",cat:"বাংলাদেশ",url:""},
+{name:"NTV",cat:"বাংলাদেশ",url:""},
+{name:"RTV",cat:"বাংলাদেশ",url:""},
+{name:"Bangla Vision",cat:"বাংলাদেশ",url:""},
 
-// বাংলাদেশ
-{name:"Somoy TV",cat:"বাংলাদেশ",logo:"Somoy TV",url:"https://www.youtube.com/watch?v=i8VSQO6TlFc",type:"youtube"},
-{name:"Jamuna TV",cat:"বাংলাদেশ",logo:"যমুনা",url:"https://www.youtube.com/live/oMEN4rhz-Zc?si=GnS7nHAdH1r91p0i",type:"youtube"},
-{name:"Channel 24",cat:"বাংলাদেশ",logo:"Channel 24",url:"https://www.youtube-nocookie.com/embed/JeuC_N-On_4?autoplay=1",type:"youtube"},
-{name:"Independent TV",cat:"বাংলাদেশ",logo:"ITV",url:""},
-{name:"ATN Bangla",cat:"বাংলাদেশ",logo:"ATN",url:""},
-{name:"ATN News",cat:"বাংলাদেশ",logo:"ATN N",url:""},
-{name:"BTV",cat:"বাংলাদেশ",logo:"BTV",url:""},
-{name:"BTV News",cat:"বাংলাদেশ",logo:"BTV N",url:""},
-{name:"NTV",cat:"বাংলাদেশ",logo:"NTV",url:""},
-{name:"RTV",cat:"বাংলাদেশ",logo:"RTV",url:""},
-{name:"Channel i",cat:"বাংলাদেশ",logo:"i",url:""},
-{name:"Ekattor TV",cat:"বাংলাদেশ",logo:"71",url:""},
-{name:"DBC News",cat:"বাংলাদেশ",logo:"DBC",url:""},
-{name:"News24",cat:"বাংলাদেশ",logo:"N24",url:""},
-{name:"Ekushey TV",cat:"বাংলাদেশ",logo:"ETV",url:""},
-{name:"Banglavision",cat:"বাংলাদেশ",logo:"BV",url:""},
-{name:"Boishakhi TV",cat:"বাংলাদেশ",logo:"BT",url:""},
-{name:"Desh TV",cat:"বাংলাদেশ",logo:"DESH",url:""},
-{name:"My TV",cat:"বাংলাদেশ",logo:"MY",url:""},
-{name:"Maasranga TV",cat:"বাংলাদেশ",logo:"M",url:""},
-{name:"Gazi TV",cat:"বাংলাদেশ",logo:"GTV",url:""},
-{name:"Asian TV",cat:"বাংলাদেশ",logo:"ASIAN",url:""},
-{name:"Deepto TV",cat:"বাংলাদেশ",logo:"D",url:""},
-{name:"Nagorik TV",cat:"বাংলাদেশ",logo:"NTV",url:""},
-{name:"Mohona TV",cat:"বাংলাদেশ",logo:"MOHONA",url:""},
-{name:"SA TV",cat:"বাংলাদেশ",logo:"SA",url:""},
-{name:"Ananda TV",cat:"বাংলাদেশ",logo:"ANANDA",url:""},
-{name:"Duronto TV",cat:"বাংলাদেশ",logo:"DT",url:""},
-{name:"Gaan Bangla",cat:"বাংলাদেশ",logo:"GB",url:""},
-
-// ভারত
-{name:"Star Jalsha",cat:"ভারত",logo:"SJ",url:""},
-{name:"Zee Bangla",cat:"ভারত",logo:"ZB",url:""},
-{name:"Colors Bangla",cat:"ভারত",logo:"CB",url:""},
-{name:"Sun Bangla",cat:"ভারত",logo:"SUN",url:""},
-{name:"Aakash Aath",cat:"ভারত",logo:"AA",url:""},
-{name:"Sony Aath",cat:"ভারত",logo:"SA",url:""},
-{name:"DD Bangla",cat:"ভারত",logo:"DD",url:""},
-{name:"ABP Ananda",cat:"ভারত",logo:"ABP",url:""},
-{name:"Zee 24 Ghanta",cat:"ভারত",logo:"Z24",url:""},
-{name:"TV9 Bangla",cat:"ভারত",logo:"TV9",url:""},
-{name:"News18 Bangla",cat:"ভারত",logo:"N18",url:""},
-{name:"Republic Bangla",cat:"ভারত",logo:"RB",url:""},
-{name:"Star Plus",cat:"ভারত",logo:"STAR+",url:""},
-{name:"Zee TV",cat:"ভারত",logo:"ZEE",url:""},
-{name:"Colors TV",cat:"ভারত",logo:"COLORS",url:""},
-{name:"Sony SAB",cat:"ভারত",logo:"SAB",url:""},
-{name:"Sony Entertainment",cat:"ভারত",logo:"SONY",url:""},
-{name:"Aaj Tak",cat:"ভারত",logo:"AAJ",url:""},
-{name:"India TV",cat:"ভারত",logo:"ITV",url:""},
-{name:"Zee News",cat:"ভারত",logo:"ZN",url:""},
-{name:"NDTV India",cat:"ভারত",logo:"NDTV",url:""},
-{name:"News18 India",cat:"ভারত",logo:"N18",url:""},
-{name:"Sony Max",cat:"ভারত",logo:"MAX",url:""},
-{name:"Zee Cinema",cat:"ভারত",logo:"ZC",url:""},
-{name:"Star Gold",cat:"ভারত",logo:"GOLD",url:""},
-{name:"Discovery India",cat:"ভারত",logo:"DISC",url:""},
-{name:"National Geographic",cat:"ভারত",logo:"NAT GEO",url:""},
-{name:"Cartoon Network India",cat:"ভারত",logo:"CN",url:""},
-
-// খেলাধুলা
-{name:"T Sports",cat:"খেলাধুলা",logo:"TS",url:""},
-{name:"Star Sports 1",cat:"খেলাধুলা",logo:"STAR 1",url:""},
-{name:"Star Sports 2",cat:"খেলাধুলা",logo:"STAR 2",url:""},
-{name:"Star Sports Select 1",cat:"খেলাধুলা",logo:"SELECT 1",url:""},
-{name:"Star Sports Select 2",cat:"খেলাধুলা",logo:"SELECT 2",url:""},
-{name:"Sony Sports 1",cat:"খেলাধুলা",logo:"SONY 1",url:""},
-{name:"Sony Sports 2",cat:"খেলাধুলা",logo:"SONY 2",url:""},
-{name:"Sony Sports 3",cat:"খেলাধুলা",logo:"SONY 3",url:""},
-{name:"Sony Sports 5",cat:"খেলাধুলা",logo:"SONY 5",url:""},
-{name:"ESPN",cat:"খেলাধুলা",logo:"ESPN",url:""},
-{name:"PTV Sports",cat:"খেলাধুলা",logo:"PTV",url:""},
-{name:"A Sports",cat:"খেলাধুলা",logo:"A SPORTS",url:""},
-{name:"Willow Sports",cat:"খেলাধুলা",logo:"WILLOW",url:""},
-{name:"beIN Sports",cat:"খেলাধুলা",logo:"beIN",url:""},
-{name:"Eurosport",cat:"খেলাধুলা",logo:"EURO",url:""},
-{name:"Sky Sports",cat:"খেলাধুলা",logo:"SKY",url:""},
-{name:"Ten Sports",cat:"খেলাধুলা",logo:"TEN",url:""},
-{name:"DD Sports",cat:"খেলাধুলা",logo:"DD",url:""},
-{name:"Fox Sports",cat:"খেলাধুলা",logo:"FOX",url:""},
-{name:"SuperSport",cat:"খেলাধুলা",logo:"SUPER",url:""}
+{name:"T Sports",cat:"স্পোর্টস",url:""},
+{name:"Sony Sports Ten 1",cat:"স্পোর্টস",url:""},
+{name:"Sony Sports Ten 2",cat:"স্পোর্টস",url:""},
+{name:"Sony Sports Ten 3",cat:"স্পোর্টস",url:""},
+{name:"Sony Sports Ten 5",cat:"স্পোর্টস",url:""},
+{name:"Star Sports 1",cat:"স্পোর্টস",url:""},
+{name:"Star Sports 2",cat:"স্পোর্টস",url:""},
+{name:"Star Sports Select 1",cat:"স্পোর্টস",url:""},
+{name:"Star Sports Select 2",cat:"স্পোর্টস",url:""},
+{name:"beIN Sports",cat:"স্পোর্টস",url:""},
+{name:"Eurosport",cat:"স্পোর্টস",url:""},
+{name:"ESPN",cat:"স্পোর্টস",url:""}
 ];
 
 let selected="সব";
 let hls=null;
-let currentFrame=null;
 
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,ch=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[ch]));
+function getYouTubeId(url){
+try{
+let u=new URL(url);
+if(u.hostname.includes("youtu.be"))return u.pathname.slice(1);
+if(["/live","/embed","/shorts"].includes(u.pathname.split("/").slice(0,2).join("/")))return u.pathname.split("/")[2];
+return u.searchParams.get("v");
+}catch(e){return null}
 }
 
-function renderFilters(){
- const cats=["সব",...new Set(list.map(c=>c.cat))];
- document.getElementById("filters").innerHTML=cats.map(cat=>
- `<button class="${selected===cat?'active':''}" onclick="filter('${escapeHTML(cat)}')">${escapeHTML(cat)}</button>`
- ).join("");
+function play(c){
+if(!c.url){alert("এই চ্যানেলের অনুমোদিত লাইভ লিংক এখনো যোগ করা হয়নি।");return}
+document.getElementById("nowPlaying").textContent="▶ "+c.name;
+let video=document.getElementById("video");
+let yt=document.getElementById("youtube");
+if(hls){hls.destroy();hls=null}
+yt.style.display="none";
+yt.src="";
+video.style.display="block";
+video.pause();
+video.removeAttribute("src");
+video.load();
+
+let id=getYouTubeId(c.url);
+if(id){
+video.style.display="none";
+yt.style.display="block";
+yt.src="https://www.youtube.com/embed/"+id+"?autoplay=1&playsinline=1";
+return;
+}
+if(c.url.includes(".m3u8")){
+if(Hls.isSupported()){
+hls=new Hls();
+hls.loadSource(c.url);
+hls.attachMedia(video);
+hls.on(Hls.Events.ERROR,(e,d)=>{
+if(d.fatal)alert("স্ট্রিম চালানো যাচ্ছে না।");
+});
+}else if(video.canPlayType("application/vnd.apple.mpegurl")){
+video.src=c.url;
+}else alert("এই ব্রাউজারে HLS সমর্থিত নয়");
+}else if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(c.url)){
+video.src=c.url;
+}else{
+window.open(c.url,"_blank");
+}
+}
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
 }
 
 function render(){
- const q=document.getElementById("search").value.toLowerCase();
- const items=list.map((c,i)=>({...c,index:i})).filter(c=>
- (selected==="সব"||c.cat===selected)&&
- c.name.toLowerCase().includes(q)
- );
- document.getElementById("channels").innerHTML=items.map(c=>`
- <div class="card" onclick="play(${c.index})">
- <div class="thumb">${c.logoUrl?`<img src="${escapeHTML(c.logoUrl)}" alt="">`:`<span>${escapeHTML(c.logo)}</span>`}</div>
- <div class="info"><b>${escapeHTML(c.name)}</b><small>● ${escapeHTML(c.cat)}</small></div>
- </div>`).join("");
+let q=document.getElementById("search").value.toLowerCase();
+let data=list.filter(c=>(selected==="সব"||c.cat===selected)&&c.name.toLowerCase().includes(q));
+document.getElementById("channels").innerHTML=data.map((c,i)=>`
+<div class="channel" onclick="playByName('${encodeURIComponent(c.name)}')">
+<div class="tv">${c.cat==="স্পোর্টস"?"⚽":"📺"}</div>
+<p>${escapeHTML(c.name)}</p>
+<small>${escapeHTML(c.cat)}</small>
+</div>`).join("");
 }
 
-function stopPlayer(){
- if(hls){hls.destroy();hls=null;}
- if(currentFrame){currentFrame.remove();currentFrame=null;}
- const v=document.getElementById("video");
- v.pause();
- v.removeAttribute("src");
- v.load();
- v.style.display="block";
- v.onerror=null;
- v.onplaying=null;
+function playByName(name){
+let c=list.find(x=>x.name===decodeURIComponent(name));
+if(c)play(c);
 }
 
-function message(t){
- document.getElementById("message").innerText=t;
+function filters(){
+let cats=["সব",...new Set(list.map(c=>c.cat))];
+document.getElementById("categories").innerHTML=cats.map(cat=>`
+<button class="${selected===cat?"active":""}" onclick="choose('${encodeURIComponent(cat)}')">${escapeHTML(cat)}</button>
+`).join("");
 }
 
-function importStatus(t){
- document.getElementById("importStatus").innerText=t;
-}
-
-function getYouTubeId(url){
- try{
-  const u=new URL(url);
-  if(u.hostname==="youtu.be"||u.hostname.endsWith(".youtu.be"))
-   return u.pathname.slice(1).split("/")[0];
-  if(u.searchParams.get("v"))return u.searchParams.get("v");
-  const m=u.pathname.match(/\/(?:embed|live|shorts)\/([^/?]+)/);
-  return m?m[1]:null;
- }catch(e){
-  return /^[a-zA-Z0-9_-]{11}$/.test(url)?url:null;
- }
-}
-
-function play(index){
- const c=list[index];
- if(!c)return;
- const v=document.getElementById("video");
- stopPlayer();
- document.getElementById("now").innerText="▶ "+c.name;
- document.getElementById("playerBox").scrollIntoView({behavior:"smooth"});
-
- if(!c.url||!c.url.trim()){
-  message("এই চ্যানেলের অনুমোদিত URL যোগ করা হয়নি।");
-  return;
- }
-
- const url=c.url.trim();
- message("ভিডিও লোড হচ্ছে...");
-
- if(c.type==="youtube"||/youtube\.com|youtu\.be/i.test(url)){
-  const id=getYouTubeId(url);
-  if(!id){message("সঠিক YouTube ভিডিও URL দিন।");return;}
-  const frame=document.createElement("iframe");
-  frame.id="youtubePlayer";
-  frame.src="https://www.youtube.com/embed/"+encodeURIComponent(id)+"?autoplay=1&playsinline=1";
-  frame.allow="autoplay; encrypted-media; picture-in-picture";
-  frame.allowFullscreen=true;
-  frame.referrerPolicy="strict-origin-when-cross-origin";
-  frame.style.cssText="width:100%;aspect-ratio:16/9;border:0;display:block;background:#000";
-  v.style.display="none";
-  v.parentNode.insertBefore(frame,v);
-  currentFrame=frame;
-  message("YouTube প্লেয়ার লোড হচ্ছে...");
-  return;
- }
-
- v.onplaying=()=>message("● ভিডিও চলছে");
- v.onerror=()=>message("ভিডিও চালানো যায়নি। URL বা সার্ভার পরীক্ষা করুন।");
-
- if(/\.m3u8(?:$|[?#])/i.test(url)){
-  if(v.canPlayType("application/vnd.apple.mpegurl")){
-   v.src=url;
-   v.play().catch(()=>message("প্লে বাটনে চাপ দিন।"));
-  }else if(window.Hls&&Hls.isSupported()){
-   hls=new Hls();
-   hls.loadSource(url);
-   hls.attachMedia(v);
-   hls.on(Hls.Events.MANIFEST_PARSED,()=>{
-    message("স্ট্রিম পাওয়া গেছে। ভিডিও চালু হচ্ছে...");
-    v.play().catch(()=>message("প্লে বাটনে চাপ দিন।"));
-   });
-   hls.on(Hls.Events.ERROR,(event,data)=>{
-    if(data.fatal)message("স্ট্রিমে সমস্যা। URL, CORS বা সার্ভার পরীক্ষা করুন।");
-   });
-  }else{
-   message("এই ব্রাউজারে HLS সাপোর্ট নেই।");
-  }
- }else if(/\.(mp4|webm|ogg)(?:$|[?#])/i.test(url)){
-  v.src=url;
-  v.play().catch(()=>message("প্লে বাটনে চাপ দিন।"));
- }else{
-  message("এই URL ফরম্যাট সরাসরি চালানো যাচ্ছে না। HLS বা সমর্থিত ভিডিও URL দিন।");
- }
-}
-
-function filter(cat){
- selected=cat;
- renderFilters();
- render();
-}
-
-// M3U PLAYLIST IMPORT
-async function importM3U(){
- const playlistUrl=document.getElementById("m3uUrl").value.trim();
- if(!playlistUrl){importStatus("M3U URL দিন।");return;}
- if(!/^https?:\/\//i.test(playlistUrl)){importStatus("সঠিক HTTP বা HTTPS URL দিন।");return;}
- importStatus("প্লেলিস্ট লোড হচ্ছে...");
- try{
-  const response=await fetch(playlistUrl);
-  if(!response.ok)throw new Error("HTTP "+response.status);
-  const data=await response.text();
-  if(!data.trim().startsWith("#EXTM3U"))throw new Error("সঠিক M3U Playlist নয়");
-
-  const lines=data.split(/\r?\n/);
-  let info=null,added=0;
-  const imported=[];
-
-  for(const raw of lines){
-   const line=raw.trim();
-   if(line.startsWith("#EXTINF:")){
-    info=line;
-   }else if(line&&!line.startsWith("#")&&info){
-    const name=(info.split(",").pop()||"Unknown Channel").trim();
-    const logo=(info.match(/tvg-logo=["']([^"']*)["']/i)||[])[1]||"";
-    const cat=(info.match(/group-title=["']([^"']*)["']/i)||[])[1]||"অন্যান্য";
-    let stream=line;
-    try{stream=new URL(line,playlistUrl).href;}catch(e){}
-    imported.push({
-     name:name,
-     cat:cat,
-     logo:logo?"TV":name.slice(0,8),
-     logoUrl:logo,
-     url:stream,
-     type:"auto"
-    });
-    added++;
-    info=null;
-   }
-  }
-
-  if(!added)throw new Error("প্লেলিস্টে কোনো চ্যানেল পাওয়া যায়নি");
-  list.push(...imported);
-  renderFilters();
-  render();
-  importStatus(added+"টি চ্যানেল যুক্ত হয়েছে।");
- }catch(e){
-  importStatus("লোড হয়নি: "+e.message+"। CORS বা সার্ভার বাধা থাকতে পারে।");
- }
-}
-
-// XTREAM CODES IMPORT
-async function importXtream(){
- const server=document.getElementById("xtServer").value.trim().replace(/\/+$/,"");
- const user=document.getElementById("xtUser").value.trim();
- const pass=document.getElementById("xtPass").value.trim();
-
- if(!server||!user||!pass){
-  importStatus("Server URL, Username ও Password দিন।");
-  return;
- }
- if(!/^https?:\/\//i.test(server)){
-  importStatus("Server URL অবশ্যই http:// অথবা https:// দিয়ে শুরু হবে।");
-  return;
- }
-
- importStatus("Xtream সার্ভার থেকে চ্যানেল আনা হচ্ছে...");
- try{
-  const api=server+"/player_api.php?username="+encodeURIComponent(user)+"&password="+encodeURIComponent(pass);
-  const response=await fetch(api);
-  if(!response.ok)throw new Error("HTTP "+response.status);
-  const auth=await response.json();
-
-  if(!auth.user_info||Number(auth.user_info.auth)!==1)
-   throw new Error("Login তথ্য সঠিক নয়");
-
-  const [categoryResponse,streamsResponse]=await Promise.all([
-   fetch(api+"&action=get_live_categories"),
-   fetch(api+"&action=get_live_streams")
-  ]);
-
-  if(!categoryResponse.ok||!streamsResponse.ok)
-   throw new Error("চ্যানেল বা ক্যাটাগরি লিস্ট পাওয়া যায়নি");
-
-  const categories=await categoryResponse.json();
-  const streams=await streamsResponse.json();
-
-  if(!Array.isArray(streams))throw new Error("সার্ভার চ্যানেল লিস্ট দেয়নি");
-
-  const imported=[];
-  streams.forEach(ch=>{
-   if(!ch.stream_id)return;
-   const category=(categories||[]).find(x=>String(x.category_id)===String(ch.category_id));
-   const categoryName=category?category.category_name:"Xtream TV";
-   imported.push({
-    name:ch.name||"Live Channel",
-    cat:categoryName,
-    logo:ch.name||"IPTV",
-    logoUrl:ch.stream_icon||"",
-    url:server+"/live/"+encodeURIComponent(user)+"/"+encodeURIComponent(pass)+"/"+encodeURIComponent(ch.stream_id)+".m3u8",
-    type:"hls"
-   });
-  });
-
-  if(!imported.length)throw new Error("কোনো Live TV চ্যানেল পাওয়া যায়নি");
-  list.push(...imported);
-  renderFilters();
-  render();
-  importStatus(imported.length+"টি Xtream চ্যানেল যুক্ত হয়েছে।");
- }catch(e){
-  importStatus("লোড হয়নি: "+e.message+"। CORS, API বা সার্ভার বাধা থাকতে পারে।");
- }
-}
-
-renderFilters();
+function choose(cat){
+selected=decodeURIComponent(cat);
+filters();
 render();
-</script>
-</body>
-</html>
-
-
- if(/\.m3u8(?:$|[?#])/i.test(url)){
-  if(v.canPlayType("application/vnd.apple.mpegurl")){
-   v.src=url;
-   v.play().catch(()=>message("প্লে বাটনে চাপ দিন।"));
-  }else if(window.Hls&&Hls.isSupported()){
-   hls=new Hls();
-   hls.loadSource(url);
-   hls.attachMedia(v);
-
-   hls.on(Hls.Events.MANIFEST_PARSED,()=>{
-    message("স্ট্রিম পাওয়া গেছে। ভিডিও চালু হচ্ছে...");
-    v.play().catch(()=>message("প্লে বাটনে চাপ দিন।"));
-   });
-
-   hls.on(Hls.Events.ERROR,(event,data)=>{
-    if(data.fatal){
-     message("স্ট্রিমে সমস্যা। URL, CORS বা সার্ভার পরীক্ষা করুন।");
-    }
-   });
-  }else{
-   message("এই ব্রাউজারে HLS সাপোর্ট নেই।");
-  }
- }else if(/\.(mp4|webm|ogg)(?:$|[?#])/i.test(url)){
-  v.src=url;
-  v.play().catch(()=>message("প্লে বাটনে চাপ দিন।"));
- }else{
-  message("এই URL ফরম্যাট সাপোর্ট করে না।");
- }
 }
 
-function filter(cat){
- selected=cat;
- renderFilters();
- render();
+function addChannel(){
+let name=document.getElementById("newName").value.trim();
+let url=document.getElementById("newUrl").value.trim();
+let cat=document.getElementById("newCat").value;
+if(!name||!url){alert("চ্যানেলের নাম ও লিংক দিন");return}
+if(!/^https?:\/\//i.test(url)){alert("সঠিক URL দিন");return}
+list.push({name,cat,url});
+document.getElementById("newName").value="";
+document.getElementById("newUrl").value="";
+filters();
+render();
+alert("চ্যানেল যোগ হয়েছে");
 }
 
-renderFilters();
+filters();
 render();
 </script>
 </body>
