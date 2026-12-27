@@ -4,381 +4,256 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MR IPTV GLOBAL</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090d14;color:white;
- font-family:Arial,sans-serif
-}
-header{
- padding:16px;background:#111722;
- border-bottom:2px solid #e50914;text-align:center
-}
-.logo{font-size:27px;font-weight:bold;color:#f52235}
-.logo span{color:white}
+body{margin:0;background:#090d14;color:white;font-family:Arial,sans-serif}
+header{padding:16px;background:#111722;border-bottom:2px solid #e50914;text-align:center}
+.logo{font-size:27px;font-weight:bold;color:#f52235}.logo span{color:white}
 header p{font-size:11px;color:#aaa}
 .container{max-width:1100px;margin:auto;padding:12px}
-.player{
- background:#151c28;border:1px solid #263244;
- border-radius:9px;padding:10px
-}
+.player{background:#151c28;border:1px solid #263244;border-radius:9px;padding:10px}
 .player h3{font-size:15px;color:#ff3347}
-.player-frame{
- position:relative;width:100%;aspect-ratio:16/9;
- background:#000;border-radius:5px;overflow:hidden
-}
-iframe{
- position:absolute;inset:0;width:100%;
- height:100%;border:0
-}
-.status{font-size:12px;color:#bbb}
-.search,.add input,.add select{
- width:100%;padding:13px;background:#151c28;
- color:white;border:1px solid #344154;
- border-radius:7px;margin:7px 0
-}
+.player-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:5px;overflow:hidden}
+.player-frame iframe,.player-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.status{font-size:12px;color:#bbb;line-height:1.5}
+.search,.add input,.add select{width:100%;padding:13px;background:#151c28;color:white;border:1px solid #344154;border-radius:7px;margin:7px 0}
 .tabs{display:flex;gap:7px;overflow-x:auto;padding:10px 0}
-.tabs button{
- white-space:nowrap;background:#202b3b;color:white;
- border:0;padding:10px 16px;border-radius:5px
-}
+.tabs button{white-space:nowrap;background:#202b3b;color:white;border:0;padding:10px 16px;border-radius:5px}
 .tabs button.active{background:#e50914}
 .heading{font-weight:bold;margin:12px 0}
-.grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:10px
-}
-.card{
- background:#151c28;border:1px solid #29364a;
- border-radius:7px;min-height:75px;display:flex;
- align-items:center;padding:11px;gap:10px;cursor:pointer
-}
-.icon{
- width:42px;height:42px;border-radius:7px;
- background:#242f42;display:grid;place-items:center;
- font-size:22px;flex-shrink:0
-}
-.card b{font-size:13px}
-.card small{display:block;color:#9ba9bd;margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:#151c28;border:1px solid #29364a;border-radius:7px;min-height:75px;display:flex;align-items:center;padding:11px;gap:10px;cursor:pointer}
+.card:active{border-color:#e50914}
+.icon{width:46px;height:46px;border-radius:7px;background:#242f42;display:grid;place-items:center;overflow:hidden;flex-shrink:0}
+.icon img{width:100%;height:100%;object-fit:contain}
+.card b{font-size:13px}.card small{display:block;color:#9ba9bd;margin-top:5px}
 .live{color:#ff4050;font-size:10px;margin-top:5px}
-.add{
- background:#151c28;border:1px solid #29364a;
- border-radius:8px;padding:13px;margin-top:20px
-}
-.add button{
- width:100%;padding:12px;background:#e50914;
- color:white;border:0;border-radius:6px;margin-top:7px
-}
+.add{background:#151c28;border:1px solid #29364a;border-radius:8px;padding:13px;margin-top:20px}
+.add button{width:100%;padding:12px;background:#e50914;color:white;border:0;border-radius:6px;margin-top:7px}
 .note{font-size:12px;color:#aaa;line-height:1.5}
 footer{text-align:center;padding:22px;color:#75849a;font-size:11px}
-@media(min-width:650px){
- .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
-
 <body>
-
 <header>
  <div class="logo">MR IPTV <span>GLOBAL</span></div>
  <p>YOUR WORLD OF LIVE TELEVISION</p>
 </header>
-
 <div class="container">
-
  <div class="player">
   <h3 id="playing">🔴 LIVE TV PLAYER</h3>
-
   <div class="player-frame">
-   <iframe id="yt"
-    title="YouTube Player"
-    src="about:blank"
+   <video id="hlsVideo" controls autoplay playsinline style="display:none"></video>
+   <iframe id="yt" title="YouTube Player" src="about:blank"
     allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-    allowfullscreen>
-   </iframe>
+    allowfullscreen style="display:none"></iframe>
   </div>
-
-  <p class="status" id="status">
-   একটি চ্যানেল নির্বাচন করুন।
-  </p>
+  <p class="status" id="status">একটি চ্যানেল নির্বাচন করুন।</p>
  </div>
 
- <input class="search" id="search"
-  placeholder="🔍 চ্যানেল খুঁজুন..."
-  oninput="render()">
-
+ <input class="search" id="search" placeholder="🔍 চ্যানেল খুঁজুন..." oninput="render()">
  <div class="tabs" id="tabs"></div>
-
  <div class="heading">📺 ALL LIVE CHANNELS</div>
  <div class="grid" id="grid"></div>
 
  <div class="add">
-  <h3>➕ ADD YOUTUBE CHANNEL / VIDEO</h3>
-
+  <h3>➕ ADD CHANNEL</h3>
   <input id="channelName" placeholder="চ্যানেলের নাম">
-
-  <input id="channelUrl"
-   placeholder="YouTube ভিডিও / লাইভ / চ্যানেল URL">
-
+  <input id="channelUrl" placeholder="YouTube URL অথবা অনুমোদিত M3U8 URL">
+  <input id="channelLogo" placeholder="লোগো URL (ঐচ্ছিক)">
   <select id="channelCat">
-   <option>বাংলাদেশ</option>
-   <option>ভারত</option>
-   <option>খেলাধুলা</option>
-   <option>আন্তর্জাতিক</option>
-   <option>অন্যান্য</option>
+   <option>বাংলাদেশ</option><option>ভারত</option><option>খেলাধুলা</option>
+   <option>আন্তর্জাতিক</option><option>অন্যান্য</option>
   </select>
-
-  <button onclick="addChannel()">
-   ADD TO IPTV PLAYER
-  </button>
-
-  <p class="note">
-   শুধু অনুমোদিত YouTube ভিডিও বা লাইভ লিংক ব্যবহার করুন।
-   Embed বন্ধ থাকলে ভিডিও চলবে না।
-  </p>
+  <button onclick="addChannel()">ADD TO IPTV PLAYER</button>
+  <p class="note">শুধু আপনার ব্যবহারের অনুমতি আছে এমন YouTube বা M3U8 স্ট্রিম ব্যবহার করুন। কিছু স্ট্রিম নির্দিষ্ট ISP/নেটওয়ার্কে সীমাবদ্ধ থাকতে পারে।</p>
  </div>
-
  <footer>MR IPTV GLOBAL © 2026</footer>
-
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script>
-
 const starterChannels = [
+ {name:"Somoy TV",cat:"বাংলাদেশ",url:"UCxHoBXkY88Tb8z1Ssj6CWsQ",type:"youtube"},
+ {name:"Jamuna TV",cat:"বাংলাদেশ",url:"UCN6sm8iHiPd0cnoUardDAnw",type:"youtube"},
+ {name:"Independent TV",cat:"বাংলাদেশ",url:"UCATUkaOHwO9EP_W87zCiPbA",type:"youtube"},
+ {name:"Channel 24",cat:"বাংলাদেশ",url:"UCHLqIOMPk20w-6cFgkA90jw",type:"youtube"},
+ {name:"Ekattor TV",cat:"বাংলাদেশ",url:"UCtqvtAVmad5zywaziN6CbfA",type:"youtube"},
+ {name:"RTV News",cat:"বাংলাদেশ",url:"UC2P5Fd5g41Gtdqf0Uzh8Qaw",type:"youtube"},
+ {name:"BanglaVision News",cat:"বাংলাদেশ",url:"UCA4y9g_GRdNrZLH_u5LLSdw",type:"youtube"},
+ {name:"BBC News বাংলা",cat:"বাংলাদেশ",url:"UChPD2BQ2dJ-w00klQQkc-Qg",type:"youtube"},
+ {name:"MyTV",cat:"বাংলাদেশ",url:"UC9zgYOQB6zkleAQjW53DLeQ",type:"youtube"},
+ {name:"T Sports",cat:"খেলাধুলা",url:"UC2t9imwIR7xlDfma3CmRKJQ",type:"youtube"},
+ {name:"RTV Sports",cat:"খেলাধুলা",url:"UCvkeyhjhhXp_x0UbR2KrX9Q",type:"youtube"},
 
- {name:"Somoy TV",cat:"বাংলাদেশ",url:"UCxHoBXkY88Tb8z1Ssj6CWsQ"},
- {name:"Jamuna TV",cat:"বাংলাদেশ",url:"UCN6sm8iHiPd0cnoUardDAnw"},
- {name:"Independent TV",cat:"বাংলাদেশ",url:"UCATUkaOHwO9EP_W87zCiPbA"},
- {name:"Channel 24",cat:"বাংলাদেশ",url:"UCHLqIOMPk20w-6cFgkA90jw"},
- {name:"Ekattor TV",cat:"বাংলাদেশ",url:"UCtqvtAVmad5zywaziN6CbfA"},
- {name:"RTV News",cat:"বাংলাদেশ",url:"UC2P5Fd5g41Gtdqf0Uzh8Qaw"},
- {name:"BanglaVision News",cat:"বাংলাদেশ",url:"UCA4y9g_GRdNrZLH_u5LLSdw"},
- {name:"BBC News বাংলা",cat:"বাংলাদেশ",url:"UChPD2BQ2dJ-w00klQQkc-Qg"},
- {name:"MyTV",cat:"বাংলাদেশ",url:"UC9zgYOQB6zkleAQjW53DLeQ"},
- {name:"T Sports",cat:"খেলাধুলা",url:"UC2t9imwIR7xlDfma3CmRKJQ"},
- {name:"RTV Sports",cat:"খেলাধুলা",url:"UCvkeyhjhhXp_x0UbR2KrX9Q"}
-
+ {name:"MAASRANGA TV HD",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/MAASRANGA-TV/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/maasranga-tv.jpg",type:"hls"},
+ {name:"SPORTS 18 HD (FIFA-22)",cat:"খেলাধুলা",url:"https://stream.sunplex.live/SPORTS-18/index.m3u8",logo:"https://sunplex.net/iptv/logo/sports-18-hd1-fifa-2022.jpg",type:"hls"},
+ {name:"T SPORTS HD",cat:"খেলাধুলা",url:"https://stream.sunplex.live/T-SPORTS/index.m3u8",logo:"https://sunplex.net/iptv/logo/t-sports-hd-fifa-2022.jpg",type:"hls"},
+ {name:"T SPORTS HD (Source 2)",cat:"খেলাধুলা",url:"http://172.32.1.88:1935/tvprogram/T-SPORTS/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/t-sports-hd-fifa-2022.jpg",type:"hls"},
+ {name:"GAZI TV HD",cat:"খেলাধুলা",url:"https://stream.sunplex.live/GAZI-TV/index.m3u8",logo:"https://sunplex.net/iptv/logo/gtv-hd-fifa-2022.jpg",type:"hls"},
+ {name:"GAZI TV HD (Source 2)",cat:"খেলাধুলা",url:"http://172.32.1.88:1935/tvprogram/GAZI-TV/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/gtv-hd-fifa-2022.jpg",type:"hls"},
+ {name:"BTV HD",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/BTV/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/btv.jpg",type:"hls"},
+ {name:"YES TV HD (FIFA-22)",cat:"খেলাধুলা",url:"https://stream.sunplex.live/YES-TV/index.m3u8",logo:"https://sunplex.net/iptv/logo/yestv-hd-fifa-2022.jpg",type:"hls"},
+ {name:"SOMOY TV",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/SOMOY-TV/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/somoy-tv.jpg",type:"hls"},
+ {name:"EKATTOR TV HD",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/Ekattor-TV/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/ekattor-tv.jpg",type:"hls"},
+ {name:"NAGORIK TV",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/NAGORIK-TV/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/nagorik-tv.jpg",type:"hls"},
+ {name:"CHANNEL I HD",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/CHANNEL-I/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/channel-i.jpg",type:"hls"},
+ {name:"DEPTO BANGLA HD",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/DEPTO-BANGLA/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/depto-tv.jpg",type:"hls"},
+ {name:"CHANNEL 9 HD",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/CHANNEL-9/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/channel-9.jpg",type:"hls"},
+ {name:"SATV",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/SATV/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/satv.jpg",type:"hls"},
+ {name:"NTV",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/N-TV/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/ntv.jpg",type:"hls"},
+ {name:"ATN BANGLA",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/ATN-BANGLA/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/atn-bangla.jpg",type:"hls"},
+ {name:"RTV HD",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/RTV-BANGLA/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/rtv.jpg",type:"hls"},
+ {name:"INDEPENDENT TV",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/INDEPENDENT/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/independent-tv.jpg",type:"hls"},
+ {name:"JAMUNA TV",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/JAMUNA-TV/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/jamuna-tv.jpg",type:"hls"},
+ {name:"EKUSHEY TV",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/Ekushey-TV/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/ekushey-tv.jpg",type:"hls"},
+ {name:"CHANNEL 24",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/Channel-24/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/channel-24.jpg",type:"hls"},
+ {name:"BANGLA VISION HD",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/BANGLA-VISION/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/banglavision.jpg",type:"hls"},
+ {name:"MY TV HD",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/MY-TV/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/my-tv.jpg",type:"hls"},
+ {name:"News24 HD",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/MTV/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/news-24.jpg",type:"hls"},
+ {name:"SONY AATH",cat:"ভারত",url:"http://172.32.1.88:1935/tvprogram/SONY-AATH/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/sony-aath.jpg",type:"hls"},
+ {name:"ZEE BANGLA",cat:"ভারত",url:"http://172.32.1.88:1935/tvprogram/ZEE-BANGLA/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/zee-bangla.jpg",type:"hls"},
+ {name:"STAR JALSHA HD",cat:"ভারত",url:"http://172.32.1.88:1935/tvprogram/STAR-JALSHA/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/star-jalsha.jpg",type:"hls"},
+ {name:"SONY HD",cat:"ভারত",url:"http://172.32.1.88:1935/tvprogram/SONY-HD/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/sony-hd.jpg",type:"hls"},
+ {name:"SETMAX HD",cat:"ভারত",url:"http://172.32.1.88:1935/tvprogram/SETMAX-HD/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/set-max-hd.jpg",type:"hls"},
+ {name:"SONY PIX HD",cat:"ভারত",url:"http://172.32.1.88:1935/tvprogram/SONY-PIXHD/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/sony-pix-hd.jpg",type:"hls"},
+ {name:"SONY SIX",cat:"খেলাধুলা",url:"http://172.32.1.88:1935/tvprogram/SONY-SIXHD/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/sony-six-hd.jpg",type:"hls"},
+ {name:"SONY TEN 1 HD",cat:"খেলাধুলা",url:"http://172.32.1.88:1935/tvprogram/TEN-1HD/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/sony-ten-1.jpg",type:"hls"},
+ {name:"SONY TEN 2 HD",cat:"খেলাধুলা",url:"http://172.32.1.88:1935/tvprogram/TEN-2/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/sony-ten-2-hd.jpg",type:"hls"},
+ {name:"SONY TEN 3",cat:"খেলাধুলা",url:"http://172.32.1.88:1935/tvprogram/TEN3HD/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/sony-ten-3-hd.jpg",type:"hls"},
+ {name:"Skynet Sports HD",cat:"খেলাধুলা",url:"http://172.32.1.88:1935/tvprogram/SKY-NET-HD/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/skynet-sports-hd.jpg",type:"hls"},
+ {name:"Skynet Sports 1",cat:"খেলাধুলা",url:"http://172.32.1.88:1935/tvprogram/SKY-NET-1/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/skynet-sports-1.jpg",type:"hls"},
+ {name:"Skynet Sports 2",cat:"খেলাধুলা",url:"http://172.32.1.88:1935/tvprogram/SKY-NET-2/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/skynet-sports-2.jpg",type:"hls"},
+ {name:"Skynet Sports 6",cat:"খেলাধুলা",url:"http://172.32.1.88:1935/tvprogram/SKY-NET-6/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/skynet-sports-6.jpg",type:"hls"},
+ {name:"SONY MAX 2",cat:"ভারত",url:"http://172.32.1.88:1935/tvprogram/SONY-MAX2/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/sony-max-2.jpg",type:"hls"},
+ {name:"SONY SAB HD",cat:"ভারত",url:"http://172.32.1.88:1935/tvprogram/SONY-SUBHD/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/sony-sab-hd.jpg",type:"hls"},
+ {name:"BBC Lifestyle",cat:"আন্তর্জাতিক",url:"http://172.32.1.88:1935/tvprogram/JALSHA-MOVIES/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/bbc-lifestyle.jpg",type:"hls"},
+ {name:"DD BANGLA",cat:"ভারত",url:"http://172.32.1.88:1935/tvprogram/DD-BANGLA/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/dd-bangla.jpg",type:"hls"},
+ {name:"BBC WORLD NEWS",cat:"আন্তর্জাতিক",url:"http://172.32.1.88:1935/tvprogram/BBC-WORLD/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/bbc-world-news.jpg",type:"hls"},
+ {name:"ALJAZEERA HD",cat:"আন্তর্জাতিক",url:"http://172.32.1.88:1935/tvprogram/Aljazeera-HD/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/aljazeera.jpg",type:"hls"},
+ {name:"BBC EARTH HD",cat:"আন্তর্জাতিক",url:"http://172.32.1.88:1935/tvprogram/BBC-EARTH/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/bbc-earth.jpg",type:"hls"},
+ {name:"DURONTO TV",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/Duronto-TV/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/duronto-tv.jpg",type:"hls"},
+ {name:"GAAN BANGLA",cat:"বাংলাদেশ",url:"http://172.32.1.88:1935/tvprogram/Gaan-Bangla/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/gaan-bangla.jpg",type:"hls"},
+ {name:"DW",cat:"আন্তর্জাতিক",url:"http://172.32.1.88:1935/tvprogram/DW-HD/playlist.m3u8",logo:"https://sunplex.net/iptv/logo/dw.jpg",type:"hls"}
 ];
 
 let channels=[...starterChannels];
 let category="সব";
-
-/* আগে যোগ করা চ্যানেল সংরক্ষণ */
+let hlsPlayer=null;
 
 try{
- let saved=JSON.parse(
-  localStorage.getItem("mrIptvYoutubeChannels")||"[]"
- );
-
- if(Array.isArray(saved)){
-  channels.push(...saved);
- }
+ const saved=JSON.parse(localStorage.getItem("mrIptvYoutubeChannels")||"[]");
+ if(Array.isArray(saved)) channels.push(...saved);
 }catch(e){}
 
-/* YouTube লিংক শনাক্ত */
-
 function getYoutubeTarget(raw){
-
- let value=raw.trim();
-
- if(/^UC[a-zA-Z0-9_-]{22}$/.test(value)){
-  return {kind:"channel",id:value};
- }
-
- if(/^[a-zA-Z0-9_-]{11}$/.test(value)){
-  return {kind:"video",id:value};
- }
-
+ const value=raw.trim();
+ if(/^UC[a-zA-Z0-9_-]{22}$/.test(value)) return {kind:"channel",id:value};
+ if(/^[a-zA-Z0-9_-]{11}$/.test(value)) return {kind:"video",id:value};
  try{
-
-  const u=new URL(value);
-  const host=u.hostname.replace(/^www\./,"");
-
+  const u=new URL(value),host=u.hostname.replace(/^www\./,"");
   if(host==="youtu.be"){
-   let id=u.pathname.split("/").filter(Boolean)[0];
-   if(id && /^[a-zA-Z0-9_-]{11}$/.test(id)){
-    return {kind:"video",id:id};
-   }
+   const id=u.pathname.split("/").filter(Boolean)[0];
+   if(id&&/^[a-zA-Z0-9_-]{11}$/.test(id)) return {kind:"video",id};
   }
-
-  if(host.endsWith("youtube.com")){
-
-   let v=u.searchParams.get("v");
-
-   if(v && /^[a-zA-Z0-9_-]{11}$/.test(v)){
-    return {kind:"video",id:v};
+  if(host==="youtube.com"||host.endsWith(".youtube.com")){
+   const v=u.searchParams.get("v");
+   if(v&&/^[a-zA-Z0-9_-]{11}$/.test(v)) return {kind:"video",id:v};
+   const p=u.pathname.split("/").filter(Boolean);
+   for(const key of ["live","embed","shorts"]){
+    const i=p.indexOf(key);
+    if(i>=0&&p[i+1]&&/^[a-zA-Z0-9_-]{11}$/.test(p[i+1])) return {kind:"video",id:p[i+1]};
    }
-
-   let p=u.pathname.split("/").filter(Boolean);
-
-   for(let key of ["live","embed","shorts"]){
-    let i=p.indexOf(key);
-
-    if(i>=0 && p[i+1] &&
-       /^[a-zA-Z0-9_-]{11}$/.test(p[i+1])){
-     return {kind:"video",id:p[i+1]};
-    }
-   }
-
-   let i=p.indexOf("channel");
-
-   if(i>=0 && p[i+1] &&
-      /^UC[a-zA-Z0-9_-]{22}$/.test(p[i+1])){
-    return {kind:"channel",id:p[i+1]};
-   }
+   const i=p.indexOf("channel");
+   if(i>=0&&p[i+1]&&/^UC[a-zA-Z0-9_-]{22}$/.test(p[i+1])) return {kind:"channel",id:p[i+1]};
   }
-
  }catch(e){}
-
  return null;
 }
-
-/* Embed Player URL */
-
-function embedUrl(target){
-
- if(target.kind==="channel"){
-  return "https://www.youtube-nocookie.com/embed/live_stream?channel="
-   +encodeURIComponent(target.id)+"&autoplay=1&playsinline=1";
- }
-
- if(target.kind==="video"){
-  return "https://www.youtube-nocookie.com/embed/"
-   +encodeURIComponent(target.id)+"?autoplay=1&playsinline=1";
- }
-
- return "";
+function escapeHtml(s){
+ return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
-
-/* Category */
-
 function renderTabs(){
-
- let cats=["সব",...new Set(channels.map(c=>c.cat))];
-
- document.getElementById("tabs").innerHTML=
- cats.map(c=>
- `<button class="${category===c?"active":""}"
- onclick="setCategory('${encodeURIComponent(c)}')">
- ${c}
- </button>`
+ const cats=["সব",...new Set(channels.map(c=>c.cat))];
+ document.getElementById("tabs").innerHTML=cats.map(c=>
+  `<button class="${category===c?"active":""}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
  ).join("");
+ document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{
+  category=b.dataset.cat;renderTabs();render();
+ }));
 }
-
-function setCategory(c){
- category=decodeURIComponent(c);
- renderTabs();
- render();
-}
-
-/* Channel List */
-
 function render(){
-
- let q=document.getElementById("search").value.toLowerCase();
-
- let data=channels.filter(c=>
- (category==="সব"||c.cat===category)&&
- c.name.toLowerCase().includes(q)
- );
-
- document.getElementById("grid").innerHTML=
- data.map(c=>
- `<div class="card"
- onclick="playChannel('${encodeURIComponent(c.name)}')">
-
- <div class="icon">
- ${c.cat==="খেলাধুলা"?"⚽":"📺"}
- </div>
-
- <div>
- <b>${c.name}</b>
- <small>${c.cat}</small>
- <div class="live">● YOUTUBE</div>
- </div>
-
- </div>`
- ).join("");
+ const q=document.getElementById("search").value.toLowerCase();
+ const data=channels.filter(c=>(category==="সব"||c.cat===category)&&c.name.toLowerCase().includes(q));
+ document.getElementById("grid").innerHTML=data.map((c)=>{
+  const logo=c.logo?`<img src="${escapeHtml(c.logo)}" alt="" onerror="this.remove()">`:(c.cat==="খেলাধুলা"?"⚽":"📺");
+  return `<div class="card" data-name="${escapeHtml(c.name)}">
+   <div class="icon">${logo}</div><div><b>${escapeHtml(c.name)}</b>
+   <small>${escapeHtml(c.cat)}</small><div class="live">● ${c.type==="hls"?"M3U8 LIVE":"YOUTUBE"}</div></div></div>`;
+ }).join("");
+ document.querySelectorAll(".card").forEach(card=>card.addEventListener("click",()=>playChannel(card.dataset.name)));
 }
-
-/* Play Channel */
-
-function playChannel(encodedName){
-
- let name=decodeURIComponent(encodedName);
-
- let c=channels.find(x=>x.name===name);
-
- if(!c)return;
-
- document.getElementById("playing").textContent=
- "🔴 "+c.name;
-
- let target=getYoutubeTarget(c.url);
-
- let yt=document.getElementById("yt");
- let status=document.getElementById("status");
-
- if(!target){
-  yt.src="about:blank";
-  status.textContent="সঠিক YouTube লিংক পাওয়া যায়নি।";
+function stopHls(){
+ if(hlsPlayer){hlsPlayer.destroy();hlsPlayer=null;}
+ const video=document.getElementById("hlsVideo");
+ video.pause();video.removeAttribute("src");video.load();
+}
+function playChannel(name){
+ const c=channels.find(x=>x.name===name);if(!c)return;
+ document.getElementById("playing").textContent="🔴 "+c.name;
+ const video=document.getElementById("hlsVideo");
+ const iframe=document.getElementById("yt");
+ const status=document.getElementById("status");
+ stopHls();iframe.src="about:blank";
+ if(c.type==="hls"||/\.m3u8($|\?)/i.test(c.url)){
+  iframe.style.display="none";video.style.display="block";
+  if(video.canPlayType("application/vnd.apple.mpegurl")){
+   video.src=c.url;video.play().catch(()=>{});
+  }else if(window.Hls&&Hls.isSupported()){
+   hlsPlayer=new Hls();hlsPlayer.loadSource(c.url);hlsPlayer.attachMedia(video);
+   hlsPlayer.on(Hls.Events.MANIFEST_PARSED,()=>video.play().catch(()=>{}));
+   hlsPlayer.on(Hls.Events.ERROR,(event,data)=>{
+    if(data.fatal)status.textContent="স্ট্রিম চালু হয়নি। লিংক, নেটওয়ার্ক, CORS বা অনুমতির সমস্যা থাকতে পারে।";
+   });
+  }else{
+   status.textContent="এই ব্রাউজারে HLS চালানো সমর্থিত নয়।";
+   return;
+  }
+  status.textContent="M3U8 স্ট্রিম লোড হচ্ছে…";
   return;
  }
-
- yt.src=embedUrl(target);
-
- status.textContent=
- "ওয়েবসাইটের ভেতরে ভিডিও চালানোর চেষ্টা করা হচ্ছে।";
+ const target=getYoutubeTarget(c.url);
+ if(!target){status.textContent="সঠিক YouTube লিংক পাওয়া যায়নি।";return;}
+ video.style.display="none";iframe.style.display="block";
+ iframe.src=target.kind==="channel"
+  ?"https://www.youtube-nocookie.com/embed/live_stream?channel="+encodeURIComponent(target.id)+"&autoplay=1&playsinline=1"
+  :"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(target.id)+"?autoplay=1&playsinline=1";
+ status.textContent="YouTube ভিডিও লোড হচ্ছে। Embed বন্ধ থাকলে ভিডিও চলবে না।";
 }
-
-/* Add Channel */
-
 function addChannel(){
-
- let name=document.getElementById("channelName").value.trim();
- let url=document.getElementById("channelUrl").value.trim();
- let cat=document.getElementById("channelCat").value;
-
- if(!name||!url){
-  alert("চ্যানেলের নাম ও YouTube লিংক দিন।");
-  return;
- }
-
- if(!getYoutubeTarget(url)){
-  alert("সঠিক YouTube ভিডিও বা চ্যানেল লিংক দিন।");
-  return;
- }
-
- if(channels.some(c=>c.name.toLowerCase()===name.toLowerCase())){
-  alert("এই নামে চ্যানেল আগে থেকেই আছে।");
-  return;
- }
-
- channels.push({name,cat,url});
-
+ const name=document.getElementById("channelName").value.trim();
+ const url=document.getElementById("channelUrl").value.trim();
+ const logo=document.getElementById("channelLogo").value.trim();
+ const cat=document.getElementById("channelCat").value;
+ if(!name||!url){alert("চ্যানেলের নাম ও লিংক দিন।");return;}
+ const isHls=/^https?:\/\/.+\.m3u8($|\?)/i.test(url);
+ const yt=getYoutubeTarget(url);
+ if(!isHls&&!yt){alert("সঠিক YouTube বা M3U8 লিংক দিন।");return;}
+ if(channels.some(c=>c.name.toLowerCase()===name.toLowerCase())){alert("এই নামে চ্যানেল আগে থেকেই আছে।");return;}
+ const item={name,cat,url,type:isHls?"hls":"youtube"};
+ if(logo)item.logo=logo;
+ channels.push(item);
  try{
-  localStorage.setItem(
-   "mrIptvYoutubeChannels",
-   JSON.stringify(channels.filter(c=>
-    !starterChannels.some(s=>s.name===c.name)
-   ))
-  );
+  const custom=channels.filter(c=>!starterChannels.some(s=>s.name===c.name));
+  localStorage.setItem("mrIptvYoutubeChannels",JSON.stringify(custom));
  }catch(e){}
-
  document.getElementById("channelName").value="";
  document.getElementById("channelUrl").value="";
-
- renderTabs();
- render();
-
- alert("চ্যানেল যোগ হয়েছে!");
+ document.getElementById("channelLogo").value="";
+ renderTabs();render();alert("চ্যানেল যোগ হয়েছে!");
 }
-
-renderTabs();
-render();
-
+renderTabs();render();
 </script>
-
 </body>
 </html>
