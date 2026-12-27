@@ -8,105 +8,72 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#090d14;
- color:white;
- font-family:Arial,sans-serif;
+ margin:0;background:#090d14;color:white;
+ font-family:Arial,sans-serif
 }
 header{
- padding:16px;
- background:#111722;
- border-bottom:2px solid red;
- text-align:center;
+ padding:16px;background:#111722;
+ border-bottom:2px solid #e50914;text-align:center
 }
-.logo{
- font-size:27px;
- font-weight:bold;
- color:#f52235;
-}
+.logo{font-size:27px;font-weight:bold;color:#f52235}
 .logo span{color:white}
-.container{
- max-width:1100px;
- margin:auto;
- padding:12px;
-}
+header p{font-size:11px;color:#aaa}
+.container{max-width:1100px;margin:auto;padding:12px}
 .player{
- background:#151c28;
- padding:10px;
- border-radius:9px;
+ background:#151c28;border:1px solid #263244;
+ border-radius:9px;padding:10px
+}
+.player h3{font-size:15px;color:#ff3347}
+.player-frame{
+ position:relative;width:100%;aspect-ratio:16/9;
+ background:#000;border-radius:5px;overflow:hidden
 }
 iframe{
- width:100%;
- aspect-ratio:16/9;
- border:0;
- background:black;
+ position:absolute;inset:0;width:100%;
+ height:100%;border:0
 }
-.search{
- width:100%;
- padding:13px;
- background:#151c28;
- color:white;
- border:1px solid #344154;
- border-radius:7px;
- margin:13px 0;
+.status{font-size:12px;color:#bbb}
+.search,.add input,.add select{
+ width:100%;padding:13px;background:#151c28;
+ color:white;border:1px solid #344154;
+ border-radius:7px;margin:7px 0
 }
-.tabs{
- display:flex;
- gap:7px;
- overflow-x:auto;
- padding:10px 0;
-}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:10px 0}
 .tabs button{
- background:#202b3b;
- color:white;
- border:0;
- padding:10px 16px;
- border-radius:5px;
+ white-space:nowrap;background:#202b3b;color:white;
+ border:0;padding:10px 16px;border-radius:5px
 }
-.tabs button.active{background:red}
+.tabs button.active{background:#e50914}
+.heading{font-weight:bold;margin:12px 0}
 .grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:10px;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px
 }
 .card{
- background:#151c28;
- border:1px solid #29364a;
- border-radius:7px;
- padding:15px;
- display:flex;
- align-items:center;
- gap:10px;
- cursor:pointer;
+ background:#151c28;border:1px solid #29364a;
+ border-radius:7px;min-height:75px;display:flex;
+ align-items:center;padding:11px;gap:10px;cursor:pointer
 }
-.card small{
- display:block;
- color:#aaa;
- margin-top:5px;
+.icon{
+ width:42px;height:42px;border-radius:7px;
+ background:#242f42;display:grid;place-items:center;
+ font-size:22px;flex-shrink:0
 }
+.card b{font-size:13px}
+.card small{display:block;color:#9ba9bd;margin-top:5px}
+.live{color:#ff4050;font-size:10px;margin-top:5px}
 .add{
- background:#151c28;
- padding:13px;
- margin-top:20px;
- border-radius:8px;
-}
-.add input,.add select{
- width:100%;
- padding:12px;
- margin:5px 0;
- background:#090d14;
- color:white;
- border:1px solid #344154;
+ background:#151c28;border:1px solid #29364a;
+ border-radius:8px;padding:13px;margin-top:20px
 }
 .add button{
- width:100%;
- padding:12px;
- background:red;
- color:white;
- border:0;
+ width:100%;padding:12px;background:#e50914;
+ color:white;border:0;border-radius:6px;margin-top:7px
 }
+.note{font-size:12px;color:#aaa;line-height:1.5}
+footer{text-align:center;padding:22px;color:#75849a;font-size:11px}
 @media(min-width:650px){
- .grid{grid-template-columns:repeat(4,1fr)}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -115,108 +82,188 @@ iframe{
 
 <header>
  <div class="logo">MR IPTV <span>GLOBAL</span></div>
- <p>YOUR WORLD OF YOUTUBE LIVE</p>
+ <p>YOUR WORLD OF LIVE TELEVISION</p>
 </header>
 
 <div class="container">
 
-<div class="player">
- <h3 id="playing">🔴 YOUTUBE PLAYER</h3>
- <iframe id="yt" allowfullscreen
- allow="autoplay; encrypted-media; picture-in-picture">
- </iframe>
- <p id="status">একটি চ্যানেল নির্বাচন করুন।</p>
-</div>
+ <div class="player">
+  <h3 id="playing">🔴 LIVE TV PLAYER</h3>
 
-<input class="search" id="search"
- placeholder="🔍 চ্যানেল খুঁজুন..."
- oninput="render()">
+  <div class="player-frame">
+   <iframe id="yt"
+    title="YouTube Player"
+    src="about:blank"
+    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+    allowfullscreen>
+   </iframe>
+  </div>
 
-<div class="tabs" id="tabs"></div>
+  <p class="status" id="status">
+   একটি চ্যানেল নির্বাচন করুন।
+  </p>
+ </div>
 
-<h3>📺 ALL YOUTUBE CHANNELS</h3>
-<div class="grid" id="grid"></div>
+ <input class="search" id="search"
+  placeholder="🔍 চ্যানেল খুঁজুন..."
+  oninput="render()">
 
-<div class="add">
- <h3>➕ ADD YOUTUBE CHANNEL</h3>
+ <div class="tabs" id="tabs"></div>
 
- <input id="channelName"
- placeholder="Channel Name">
+ <div class="heading">📺 ALL LIVE CHANNELS</div>
+ <div class="grid" id="grid"></div>
 
- <input id="channelUrl"
- placeholder="YouTube Channel ID / Video URL">
+ <div class="add">
+  <h3>➕ ADD YOUTUBE CHANNEL / VIDEO</h3>
 
- <select id="channelCat">
-  <option>বাংলাদেশ</option>
-  <option>ভারত</option>
-  <option>খেলাধুলা</option>
-  <option>আন্তর্জাতিক</option>
-  <option>অন্যান্য</option>
- </select>
+  <input id="channelName" placeholder="চ্যানেলের নাম">
 
- <button onclick="addChannel()">ADD CHANNEL</button>
-</div>
+  <input id="channelUrl"
+   placeholder="YouTube ভিডিও / লাইভ / চ্যানেল URL">
+
+  <select id="channelCat">
+   <option>বাংলাদেশ</option>
+   <option>ভারত</option>
+   <option>খেলাধুলা</option>
+   <option>আন্তর্জাতিক</option>
+   <option>অন্যান্য</option>
+  </select>
+
+  <button onclick="addChannel()">
+   ADD TO IPTV PLAYER
+  </button>
+
+  <p class="note">
+   শুধু অনুমোদিত YouTube ভিডিও বা লাইভ লিংক ব্যবহার করুন।
+   Embed বন্ধ থাকলে ভিডিও চলবে না।
+  </p>
+ </div>
+
+ <footer>MR IPTV GLOBAL © 2026</footer>
 
 </div>
 
 <script>
 
-const channels=[
+const starterChannels = [
+
  {name:"Somoy TV",cat:"বাংলাদেশ",url:"UCxHoBXkY88Tb8z1Ssj6CWsQ"},
  {name:"Jamuna TV",cat:"বাংলাদেশ",url:"UCN6sm8iHiPd0cnoUardDAnw"},
  {name:"Independent TV",cat:"বাংলাদেশ",url:"UCATUkaOHwO9EP_W87zCiPbA"},
  {name:"Channel 24",cat:"বাংলাদেশ",url:"UCHLqIOMPk20w-6cFgkA90jw"},
  {name:"Ekattor TV",cat:"বাংলাদেশ",url:"UCtqvtAVmad5zywaziN6CbfA"},
- {name:"T Sports",cat:"খেলাধুলা",url:"UC2t9imwIR7xlDfma3CmRKJQ"},
- {name:"RTV Sports",cat:"খেলাধুলা",url:"UCvkeyhjhhXp_x0UbR2KrX9Q"},
+ {name:"RTV News",cat:"বাংলাদেশ",url:"UC2P5Fd5g41Gtdqf0Uzh8Qaw"},
+ {name:"BanglaVision News",cat:"বাংলাদেশ",url:"UCA4y9g_GRdNrZLH_u5LLSdw"},
  {name:"BBC News বাংলা",cat:"বাংলাদেশ",url:"UChPD2BQ2dJ-w00klQQkc-Qg"},
- {name:"MyTV",cat:"বাংলাদেশ",url:"UC9zgYOQB6zkleAQjW53DLeQ"}
+ {name:"MyTV",cat:"বাংলাদেশ",url:"UC9zgYOQB6zkleAQjW53DLeQ"},
+ {name:"T Sports",cat:"খেলাধুলা",url:"UC2t9imwIR7xlDfma3CmRKJQ"},
+ {name:"RTV Sports",cat:"খেলাধুলা",url:"UCvkeyhjhhXp_x0UbR2KrX9Q"}
+
 ];
 
+let channels=[...starterChannels];
 let category="সব";
 
-function getID(value){
- let v=value.trim();
+/* আগে যোগ করা চ্যানেল সংরক্ষণ */
 
- if(/^UC[a-zA-Z0-9_-]{22}$/.test(v))
- return v;
+try{
+ let saved=JSON.parse(
+  localStorage.getItem("mrIptvYoutubeChannels")||"[]"
+ );
+
+ if(Array.isArray(saved)){
+  channels.push(...saved);
+ }
+}catch(e){}
+
+/* YouTube লিংক শনাক্ত */
+
+function getYoutubeTarget(raw){
+
+ let value=raw.trim();
+
+ if(/^UC[a-zA-Z0-9_-]{22}$/.test(value)){
+  return {kind:"channel",id:value};
+ }
+
+ if(/^[a-zA-Z0-9_-]{11}$/.test(value)){
+  return {kind:"video",id:value};
+ }
 
  try{
-  let u=new URL(v);
 
-  let m=u.pathname.match(
-   /\/channel\/(UC[a-zA-Z0-9_-]{22})/
-  );
+  const u=new URL(value);
+  const host=u.hostname.replace(/^www\./,"");
 
-  if(m)return m[1];
+  if(host==="youtu.be"){
+   let id=u.pathname.split("/").filter(Boolean)[0];
+   if(id && /^[a-zA-Z0-9_-]{11}$/.test(id)){
+    return {kind:"video",id:id};
+   }
+  }
 
-  if(u.hostname.includes("youtu.be"))
-  return u.pathname.split("/").filter(Boolean)[0];
+  if(host.endsWith("youtube.com")){
 
-  if(u.searchParams.get("v"))
-  return u.searchParams.get("v");
+   let v=u.searchParams.get("v");
 
-  let p=u.pathname.split("/").filter(Boolean);
-  let i=p.findIndex(x=>
-   ["live","embed","shorts"].includes(x)
-  );
+   if(v && /^[a-zA-Z0-9_-]{11}$/.test(v)){
+    return {kind:"video",id:v};
+   }
 
-  if(i!==-1)return p[i+1];
+   let p=u.pathname.split("/").filter(Boolean);
+
+   for(let key of ["live","embed","shorts"]){
+    let i=p.indexOf(key);
+
+    if(i>=0 && p[i+1] &&
+       /^[a-zA-Z0-9_-]{11}$/.test(p[i+1])){
+     return {kind:"video",id:p[i+1]};
+    }
+   }
+
+   let i=p.indexOf("channel");
+
+   if(i>=0 && p[i+1] &&
+      /^UC[a-zA-Z0-9_-]{22}$/.test(p[i+1])){
+    return {kind:"channel",id:p[i+1]};
+   }
+  }
 
  }catch(e){}
 
  return null;
 }
 
+/* Embed Player URL */
+
+function embedUrl(target){
+
+ if(target.kind==="channel"){
+  return "https://www.youtube-nocookie.com/embed/live_stream?channel="
+   +encodeURIComponent(target.id)+"&autoplay=1&playsinline=1";
+ }
+
+ if(target.kind==="video"){
+  return "https://www.youtube-nocookie.com/embed/"
+   +encodeURIComponent(target.id)+"?autoplay=1&playsinline=1";
+ }
+
+ return "";
+}
+
+/* Category */
+
 function renderTabs(){
+
  let cats=["সব",...new Set(channels.map(c=>c.cat))];
 
  document.getElementById("tabs").innerHTML=
- cats.map(c=>`
- <button class="${category===c?'active':''}"
+ cats.map(c=>
+ `<button class="${category===c?"active":""}"
  onclick="setCategory('${encodeURIComponent(c)}')">
  ${c}
- </button>`).join("");
+ </button>`
+ ).join("");
 }
 
 function setCategory(c){
@@ -225,7 +272,10 @@ function setCategory(c){
  render();
 }
 
+/* Channel List */
+
 function render(){
+
  let q=document.getElementById("search").value.toLowerCase();
 
  let data=channels.filter(c=>
@@ -234,67 +284,87 @@ function render(){
  );
 
  document.getElementById("grid").innerHTML=
- data.map(c=>`
- <div class="card"
+ data.map(c=>
+ `<div class="card"
  onclick="playChannel('${encodeURIComponent(c.name)}')">
- <div style="font-size:25px">📺</div>
+
+ <div class="icon">
+ ${c.cat==="খেলাধুলা"?"⚽":"📺"}
+ </div>
+
  <div>
  <b>${c.name}</b>
  <small>${c.cat}</small>
+ <div class="live">● YOUTUBE</div>
  </div>
- </div>
- `).join("");
+
+ </div>`
+ ).join("");
 }
 
-function playChannel(name){
- name=decodeURIComponent(name);
+/* Play Channel */
+
+function playChannel(encodedName){
+
+ let name=decodeURIComponent(encodedName);
 
  let c=channels.find(x=>x.name===name);
+
  if(!c)return;
 
- document.getElementById("playing").innerText="🔴 "+c.name;
+ document.getElementById("playing").textContent=
+ "🔴 "+c.name;
 
- let id=getID(c.url);
+ let target=getYoutubeTarget(c.url);
 
- if(!id){
-  document.getElementById("yt").src="";
-  document.getElementById("status").innerText=
-  "এই চ্যানেলের YouTube লিংক যোগ করা হয়নি।";
+ let yt=document.getElementById("yt");
+ let status=document.getElementById("status");
+
+ if(!target){
+  yt.src="about:blank";
+  status.textContent="সঠিক YouTube লিংক পাওয়া যায়নি।";
   return;
  }
 
- let isChannel=/^UC[a-zA-Z0-9_-]{22}$/.test(id);
+ yt.src=embedUrl(target);
 
- document.getElementById("yt").src=
- isChannel
- ? "https://www.youtube-nocookie.com/embed/live_stream?channel="+id+"&autoplay=1"
- : "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1";
-
- document.getElementById("status").innerText=
- "YouTube প্লেয়ার চালু হয়েছে।";
+ status.textContent=
+ "ওয়েবসাইটের ভেতরে ভিডিও চালানোর চেষ্টা করা হচ্ছে।";
 }
 
+/* Add Channel */
+
 function addChannel(){
+
  let name=document.getElementById("channelName").value.trim();
  let url=document.getElementById("channelUrl").value.trim();
  let cat=document.getElementById("channelCat").value;
 
  if(!name||!url){
-  alert("চ্যানেলের নাম ও YouTube লিংক দিন");
+  alert("চ্যানেলের নাম ও YouTube লিংক দিন।");
   return;
  }
 
- if(!getID(url)){
-  alert("সঠিক YouTube লিংক দিন");
+ if(!getYoutubeTarget(url)){
+  alert("সঠিক YouTube ভিডিও বা চ্যানেল লিংক দিন।");
   return;
  }
 
  if(channels.some(c=>c.name.toLowerCase()===name.toLowerCase())){
-  alert("এই চ্যানেল আগে থেকেই আছে");
+  alert("এই নামে চ্যানেল আগে থেকেই আছে।");
   return;
  }
 
  channels.push({name,cat,url});
+
+ try{
+  localStorage.setItem(
+   "mrIptvYoutubeChannels",
+   JSON.stringify(channels.filter(c=>
+    !starterChannels.some(s=>s.name===c.name)
+   ))
+  );
+ }catch(e){}
 
  document.getElementById("channelName").value="";
  document.getElementById("channelUrl").value="";
@@ -302,12 +372,13 @@ function addChannel(){
  renderTabs();
  render();
 
- alert("চ্যানেল যোগ হয়েছে");
+ alert("চ্যানেল যোগ হয়েছে!");
 }
 
 renderTabs();
 render();
 
 </script>
+
 </body>
 </html>
