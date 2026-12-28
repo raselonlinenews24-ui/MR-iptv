@@ -77,7 +77,7 @@ video,.youtube-frame{
  background:#1c232e;
  border:2px solid #303844;
  border-radius:13px;
- min-height:125px;
+ min-height:145px;
  padding:12px 5px;
  text-align:center;
  cursor:pointer;
@@ -95,7 +95,16 @@ video,.youtube-frame{
  color:#e9bd62;
  font-weight:bold;
  font-size:14px;
- margin:9px 0 0;
+ margin:9px 0;
+}
+.delete{
+ margin-top:5px;
+ background:#d94343;
+ color:white;
+ border:0;
+ padding:7px 12px;
+ border-radius:6px;
+ font-weight:bold;
 }
 .urlbox{
  position:sticky;
@@ -175,7 +184,7 @@ button{cursor:pointer}
 
 <div class="grid" id="channelGrid"></div>
 
-<!-- DIRECT URL PLAYER -->
+<!-- DIRECT URL -->
 <div class="urlbox">
 <input id="streamUrl"
  placeholder="YouTube / M3U8 / MP4 লিংক">
@@ -185,41 +194,36 @@ button{cursor:pointer}
 <!-- ADD CHANNEL -->
 <div class="addbox">
 <h3>➕ ADD CHANNEL</h3>
-
 <input id="newName" placeholder="চ্যানেলের নাম">
 <input id="newLogo" placeholder="চ্যানেল লোগো URL">
 <input id="newUrl" placeholder="YouTube / M3U8 / MP4 URL">
-
-<button class="addbtn" onclick="addChannel()">
-ADD CHANNEL
-</button>
+<button class="addbtn" onclick="addChannel()">ADD CHANNEL</button>
 </div>
 
 <script>
 const defaultChannels=[
- {name:"Somoy TV",logo:"https://www.google.com/s2/favicons?domain=somoynews.tv&sz=128",url:""},
- {name:"Jamuna TV",logo:"https://www.google.com/s2/favicons?domain=jamuna.tv&sz=128",url:""},
- {name:"T Sports HD",logo:"https://www.google.com/s2/favicons?domain=tsports.com&sz=128",url:""},
- {name:"Channel 24",logo:"https://www.google.com/s2/favicons?domain=channel24bd.tv&sz=128",url:""},
- {name:"Ekattor TV",logo:"https://www.google.com/s2/favicons?domain=ekattor.tv&sz=128",url:""},
- {name:"Independent TV",logo:"https://www.google.com/s2/favicons?domain=independent24.com&sz=128",url:""},
- {name:"RTV",logo:"https://www.google.com/s2/favicons?domain=rtvonline.com&sz=128",url:""},
- {name:"MyTV",logo:"https://www.google.com/s2/favicons?domain=mytvbd.tv&sz=128",url:""},
- {name:"BanglaVision",logo:"https://www.google.com/s2/favicons?domain=banglavision.tv&sz=128",url:""},
- {name:"BBC News বাংলা",logo:"https://www.google.com/s2/favicons?domain=bbc.com&sz=128",url:""}
+{name:"Somoy TV",logo:"https://www.google.com/s2/favicons?domain=somoynews.tv&sz=128",url:""},
+{name:"Jamuna TV",logo:"https://www.google.com/s2/favicons?domain=jamuna.tv&sz=128",url:""},
+{name:"T Sports HD",logo:"https://www.google.com/s2/favicons?domain=tsports.com&sz=128",url:""},
+{name:"Channel 24",logo:"https://www.google.com/s2/favicons?domain=channel24bd.tv&sz=128",url:""},
+{name:"Ekattor TV",logo:"https://www.google.com/s2/favicons?domain=ekattor.tv&sz=128",url:""},
+{name:"Independent TV",logo:"https://www.google.com/s2/favicons?domain=independent24.com&sz=128",url:""},
+{name:"RTV",logo:"https://www.google.com/s2/favicons?domain=rtvonline.com&sz=128",url:""},
+{name:"MyTV",logo:"https://www.google.com/s2/favicons?domain=mytvbd.tv&sz=128",url:""},
+{name:"BanglaVision",logo:"https://www.google.com/s2/favicons?domain=banglavision.tv&sz=128",url:""},
+{name:"BBC News বাংলা",logo:"https://www.google.com/s2/favicons?domain=bbc.com&sz=128",url:""}
 ];
 
 let channels=JSON.parse(
- localStorage.getItem("mrChannelsV4")||"null"
+ localStorage.getItem("mrChannelsV5")||"null"
 )||defaultChannels;
 
 let hls=null;
-
 const video=document.getElementById("video");
 const playerBox=document.getElementById("playerBox");
 
 function save(){
- localStorage.setItem("mrChannelsV4",JSON.stringify(channels));
+ localStorage.setItem("mrChannelsV5",JSON.stringify(channels));
 }
 
 function getYouTubeId(url){
@@ -227,19 +231,15 @@ function getYouTubeId(url){
   const u=new URL(url);
   const host=u.hostname.replace(/^www\./,"");
 
-  if(host==="youtu.be"){
+  if(host==="youtu.be")
    return u.pathname.split("/")[1]||null;
-  }
 
-  if(host==="youtube.com" || host==="m.youtube.com" ||
-     host==="youtube-nocookie.com"){
+  if(["youtube.com","m.youtube.com","youtube-nocookie.com"].includes(host)){
    if(u.pathname==="/watch")return u.searchParams.get("v");
 
    const parts=u.pathname.split("/").filter(Boolean);
-
-   if(["embed","live","shorts"].includes(parts[0])){
+   if(["embed","live","shorts"].includes(parts[0]))
     return parts[1]||null;
-   }
   }
  }catch(e){}
  return null;
@@ -250,6 +250,7 @@ function stopCurrent(){
   hls.destroy();
   hls=null;
  }
+
  video.pause();
  video.removeAttribute("src");
  video.load();
@@ -277,16 +278,13 @@ function playStream(url,name="Live TV"){
   frame.id="youtubeFrame";
   frame.className="youtube-frame";
   frame.src="https://www.youtube-nocookie.com/embed/"+
-    encodeURIComponent(ytId)+"?autoplay=1";
+   encodeURIComponent(ytId)+"?autoplay=1";
   frame.allow="autoplay; encrypted-media; picture-in-picture";
   frame.allowFullscreen=true;
 
-  playerBox.insertBefore(
-   frame,
-   document.getElementById("status")
-  );
-
+  playerBox.insertBefore(frame,document.getElementById("status"));
   document.getElementById("status").textContent="▶ "+name;
+
  }else{
   document.getElementById("status").textContent="▶ "+name;
 
@@ -320,7 +318,7 @@ function showChannels(){
  const grid=document.getElementById("channelGrid");
  grid.innerHTML="";
 
- channels.forEach(ch=>{
+ channels.forEach((ch,index)=>{
   const card=document.createElement("div");
   card.className="card";
 
@@ -332,7 +330,22 @@ function showChannels(){
   const name=document.createElement("p");
   name.textContent=ch.name;
 
-  card.append(img,name);
+  const del=document.createElement("button");
+  del.className="delete";
+  del.textContent="DELETE";
+
+  del.onclick=(e)=>{
+   e.stopPropagation();
+
+   if(confirm(ch.name+" মুছে ফেলবেন?")){
+    channels.splice(index,1);
+    save();
+    showChannels();
+   }
+  };
+
+  card.append(img,name,del);
+
   card.onclick=()=>{
    document.getElementById("streamUrl").value=ch.url||"";
    playStream(ch.url,ch.name);
