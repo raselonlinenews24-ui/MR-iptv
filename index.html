@@ -3,7 +3,7 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MR IPTV GLOBAL</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
@@ -11,79 +11,146 @@
 *{box-sizing:border-box}
 body{
  margin:0;
- background:#090e18;
+ background:#10151d;
  color:white;
  font-family:Arial,sans-serif;
+ padding-bottom:20px;
 }
 header{
- background:#111b2b;
- padding:17px;
  text-align:center;
+ padding:18px;
+ background:#171e29;
+ color:#e9bd62;
  font-size:23px;
  font-weight:bold;
- color:#00d9ff;
 }
-.player{
- width:100%;
- aspect-ratio:16/9;
- background:#000;
-}
-video,iframe{
- width:100%;
- height:100%;
- border:0;
- background:#000;
-}
-h3{padding:0 12px}
-.search{
- width:calc(100% - 24px);
- margin:10px 12px;
- padding:13px;
- border:0;
- border-radius:8px;
-}
-.channel{
- background:#172438;
- margin:8px 12px;
- padding:13px;
- border-radius:9px;
+.social{
  display:flex;
- justify-content:space-between;
- align-items:center;
+ justify-content:center;
  gap:8px;
-}
-.channel button{
- background:#00b9db;
- border:0;
- padding:8px 12px;
- border-radius:6px;
- color:#00131a;
- font-weight:bold;
-}
-.channel .delete{
- background:#e04444;
- color:white;
-}
-.addbox{
- margin:20px 12px;
- padding:15px;
- background:#172438;
- border-radius:10px;
-}
-.addbox input{
- width:100%;
  padding:12px;
- margin:6px 0;
- border:0;
- border-radius:6px;
 }
-.addbox button{
- width:100%;
- padding:13px;
- background:#00c6e8;
- border:0;
+.social a{
+ text-decoration:none;
+ color:white;
+ padding:10px 13px;
  border-radius:7px;
  font-weight:bold;
+ background:#1678dc;
+}
+.social a:nth-child(2){background:#168ac4}
+.social a:nth-child(3){background:#159b59}
+
+.section-title{
+ color:#e9bd62;
+ padding:10px 15px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ padding:10px;
+}
+.card{
+ background:#1c232e;
+ border:2px solid #303844;
+ border-radius:13px;
+ min-height:125px;
+ padding:12px 5px;
+ text-align:center;
+ cursor:pointer;
+}
+.card:active{border-color:#27d66b}
+.card img{
+ width:65px;
+ height:65px;
+ object-fit:contain;
+ border-radius:50%;
+ background:white;
+ padding:4px;
+}
+.card p{
+ color:#e9bd62;
+ font-weight:bold;
+ font-size:14px;
+ margin:9px 0 0;
+}
+.playerbox{
+ display:none;
+ margin:12px;
+ background:#000;
+ border-radius:10px;
+ overflow:hidden;
+}
+video{
+ width:100%;
+ aspect-ratio:16/9;
+ display:block;
+ background:#000;
+}
+.urlbox{
+ position:sticky;
+ bottom:0;
+ background:#10151d;
+ padding:12px;
+ display:flex;
+ gap:8px;
+ border-top:1px solid #303844;
+}
+.urlbox input{
+ flex:1;
+ min-width:0;
+ padding:14px;
+ background:#1b222c;
+ color:white;
+ border:2px solid #303844;
+ border-radius:9px;
+}
+button{
+ cursor:pointer;
+}
+.playbtn{
+ background:#e9bd62;
+ color:#111;
+ border:0;
+ border-radius:9px;
+ padding:0 20px;
+ font-weight:bold;
+ font-size:16px;
+}
+.addbox{
+ margin:18px 12px;
+ padding:15px;
+ background:#1c232e;
+ border:1px solid #303844;
+ border-radius:12px;
+}
+.addbox h3{color:#e9bd62}
+.addbox input{
+ width:100%;
+ padding:13px;
+ margin:6px 0;
+ border-radius:7px;
+ border:1px solid #3b4655;
+ background:#10151d;
+ color:white;
+}
+.addbtn{
+ width:100%;
+ padding:14px;
+ margin-top:8px;
+ background:#e9bd62;
+ border:0;
+ border-radius:8px;
+ font-weight:bold;
+}
+.remove{
+ margin-top:7px;
+ background:#d94343;
+ color:white;
+ border:0;
+ padding:6px 10px;
+ border-radius:5px;
 }
 </style>
 </head>
@@ -92,147 +159,163 @@ h3{padding:0 12px}
 
 <header>📺 MR IPTV GLOBAL</header>
 
-<div class="player" id="player">
+<div class="social">
+<a href="https://facebook.com" target="_blank">Facebook</a>
+<a href="https://telegram.org" target="_blank">Telegram</a>
+<a href="https://whatsapp.com" target="_blank">WhatsApp</a>
+</div>
+
+<h3 class="section-title">📡 ALL TV CHANNELS</h3>
+
+<div class="grid" id="channelGrid"></div>
+
+<!-- Player appears only after selecting a channel or URL -->
+<div class="playerbox" id="playerBox">
 <video id="video" controls playsinline></video>
 </div>
 
-<h3>📡 ALL CHANNELS</h3>
+<div class="urlbox">
+<input id="streamUrl" placeholder="যেকোনো .m3u8 / .ts / .mp4 লিংক">
+<button class="playbtn" onclick="playURL()">Play</button>
+</div>
 
-<input class="search"
- id="search"
- placeholder="চ্যানেল খুঁজুন..."
- oninput="showChannels()">
-
-<div id="channels"></div>
-
-<!-- ADD CHANNEL AT BOTTOM -->
 <div class="addbox">
-<h3>➕ ADD NEW CHANNEL</h3>
+<h3>➕ ADD CHANNEL</h3>
 
-<input id="channelName" placeholder="চ্যানেলের নাম">
+<input id="newName" placeholder="চ্যানেলের নাম">
+<input id="newLogo" placeholder="চ্যানেল লোগো URL">
+<input id="newUrl" placeholder="M3U8 / MP4 Stream URL">
 
-<input id="channelCode" placeholder="YouTube Channel ID অথবা M3U8 URL">
-
-<button onclick="addChannel()">ADD CHANNEL</button>
+<button class="addbtn" onclick="addChannel()">
+ADD CHANNEL
+</button>
 </div>
 
 <script>
 const defaultChannels=[
-{name:"Somoy TV",code:"UCxHoBXkY88Tb8z1Ssj6CWsQ",type:"youtube"},
-{name:"Jamuna TV",code:"UCN6sm8iHiPd0cnoUardDAnw",type:"youtube"},
-{name:"Independent TV",code:"UCATUkaOHwO9EP_W87zCiPbA",type:"youtube"},
-{name:"Channel 24",code:"UCHLqIOMPk20w-6cFgkA90jw",type:"youtube"},
-{name:"Ekattor TV",code:"UCtqvtAVmad5zywaziN6CbfA",type:"youtube"},
-{name:"RTV News",code:"UC2P5Fd5g41Gtdqf0Uzh8Qaw",type:"youtube"},
-{name:"BanglaVision News",code:"UCA4y9g_GRdNrZLH_u5LLSdw",type:"youtube"},
-{name:"BBC News বাংলা",code:"UChPD2BQ2dJ-w00klQQkc-Qg",type:"youtube"},
-{name:"MyTV",code:"UC9zgYOQB6zkleAQjW53DLeQ",type:"youtube"},
-{name:"T Sports",code:"UC2t9imwIR7xlDfma3CmRKJQ",type:"youtube"},
-{name:"RTV Sports",code:"UCvkeyhjhhXp_x0UbR2KrX9Q",type:"youtube"}
+ {name:"Somoy TV",logo:"https://www.google.com/s2/favicons?domain=somoynews.tv&sz=128",url:""},
+ {name:"Jamuna TV",logo:"https://www.google.com/s2/favicons?domain=jamuna.tv&sz=128",url:""},
+ {name:"T Sports HD",logo:"https://www.google.com/s2/favicons?domain=tsports.com&sz=128",url:""},
+ {name:"Channel 24",logo:"https://www.google.com/s2/favicons?domain=channel24bd.tv&sz=128",url:""},
+ {name:"Ekattor TV",logo:"https://www.google.com/s2/favicons?domain=ekattor.tv&sz=128",url:""},
+ {name:"Independent TV",logo:"https://www.google.com/s2/favicons?domain=independent24.com&sz=128",url:""},
+ {name:"RTV",logo:"https://www.google.com/s2/favicons?domain=rtvonline.com&sz=128",url:""},
+ {name:"MyTV",logo:"https://www.google.com/s2/favicons?domain=mytvbd.tv&sz=128",url:""},
+ {name:"BanglaVision",logo:"https://www.google.com/s2/favicons?domain=banglavision.tv&sz=128",url:""}
 ];
 
-let channels=JSON.parse(
- localStorage.getItem("mrChannels")||"null"
-)||defaultChannels;
-
+let channels=JSON.parse(localStorage.getItem("mrChannelsV2")||"null") || defaultChannels;
 let hls=null;
 
 function save(){
- localStorage.setItem("mrChannels",JSON.stringify(channels));
+ localStorage.setItem("mrChannelsV2",JSON.stringify(channels));
 }
 
-function playChannel(ch){
+function showChannels(){
+ const grid=document.getElementById("channelGrid");
+ grid.innerHTML="";
 
- const player=document.getElementById("player");
+ channels.forEach((ch,index)=>{
+  const card=document.createElement("div");
+  card.className="card";
+
+  const img=document.createElement("img");
+  img.src=ch.logo || "";
+  img.alt=ch.name;
+  img.onerror=()=>{img.style.visibility="hidden"};
+
+  const name=document.createElement("p");
+  name.textContent=ch.name;
+
+  const remove=document.createElement("button");
+  remove.className="remove";
+  remove.textContent="Delete";
+  remove.onclick=(e)=>{
+   e.stopPropagation();
+   channels.splice(index,1);
+   save();
+   showChannels();
+  };
+
+  card.append(img,name,remove);
+  card.onclick=()=>{
+   if(ch.url){
+    playStream(ch.url);
+   }else{
+    document.getElementById("streamUrl").value="";
+    alert("এই চ্যানেলের অনুমোদিত Stream URL এখনো যোগ করা হয়নি। নিচের ঘরে URL দিয়ে Play করতে পারো।");
+    document.getElementById("streamUrl").focus();
+   }
+  };
+
+  grid.appendChild(card);
+ });
+}
+
+function playStream(url){
+ if(!url){
+  alert("Stream URL দিন");
+  return;
+ }
+
+ const box=document.getElementById("playerBox");
+ box.style.display="block";
 
  if(hls){
   hls.destroy();
   hls=null;
  }
 
- if(ch.type==="youtube"){
-  player.innerHTML=
-  '<iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel='+
-  encodeURIComponent(ch.code)+
-  '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-  return;
- }
-
- player.innerHTML='<video id="video" controls playsinline></video>';
  const video=document.getElementById("video");
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
 
- if(Hls.isSupported()){
-  hls=new Hls();
-  hls.loadSource(ch.code);
-  hls.attachMedia(video);
-  hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+ if(/\.m3u8($|\?)/i.test(url) || url.includes(".m3u8?")){
+  if(Hls.isSupported()){
+   hls=new Hls();
+   hls.loadSource(url);
+   hls.attachMedia(video);
+   hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+    video.play().catch(()=>{});
+   });
+  }else if(video.canPlayType("application/vnd.apple.mpegurl")){
+   video.src=url;
    video.play().catch(()=>{});
-  });
- }else if(video.canPlayType("application/vnd.apple.mpegurl")){
-  video.src=ch.code;
-  video.play().catch(()=>{});
+  }else{
+   alert("এই ব্রাউজারে HLS সমর্থিত নয়");
+  }
  }else{
-  alert("M3U8 চালানো যাচ্ছে না");
+  video.src=url;
+  video.play().catch(()=>{});
  }
+
+ box.scrollIntoView({behavior:"smooth",block:"center"});
 }
 
-function showChannels(){
-
- const list=document.getElementById("channels");
- const search=document.getElementById("search").value.toLowerCase();
-
- list.innerHTML="";
-
- channels.forEach((ch,index)=>{
-
-  if(!ch.name.toLowerCase().includes(search))return;
-
-  const div=document.createElement("div");
-  div.className="channel";
-
-  const name=document.createElement("span");
-  name.textContent=ch.name;
-
-  const buttons=document.createElement("div");
-
-  const play=document.createElement("button");
-  play.textContent="▶ PLAY";
-  play.onclick=()=>playChannel(ch);
-
-  const del=document.createElement("button");
-  del.textContent="DEL";
-  del.className="delete";
-  del.onclick=()=>{
-   channels.splice(index,1);
-   save();
-   showChannels();
-  };
-
-  buttons.append(play,del);
-  div.append(name,buttons);
-  list.appendChild(div);
- });
+function playURL(){
+ const url=document.getElementById("streamUrl").value.trim();
+ playStream(url);
 }
 
 function addChannel(){
+ const name=document.getElementById("newName").value.trim();
+ const logo=document.getElementById("newLogo").value.trim();
+ const url=document.getElementById("newUrl").value.trim();
 
- const name=document.getElementById("channelName").value.trim();
- const code=document.getElementById("channelCode").value.trim();
-
- if(!name||!code){
-  alert("চ্যানেলের নাম ও কোড দিন");
+ if(!name || !url){
+  alert("চ্যানেলের নাম ও Stream URL দিন");
   return;
  }
 
- const type=code.startsWith("http")?"m3u8":"youtube";
-
- channels.push({name,code,type});
+ channels.push({name,logo,url});
  save();
-
- document.getElementById("channelName").value="";
- document.getElementById("channelCode").value="";
-
  showChannels();
+
+ document.getElementById("newName").value="";
+ document.getElementById("newLogo").value="";
+ document.getElementById("newUrl").value="";
+
  alert("চ্যানেল যোগ হয়েছে");
 }
 
