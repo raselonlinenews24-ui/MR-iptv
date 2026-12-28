@@ -9,11 +9,15 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#080d16;color:white;
+ margin:0;
+ background:#080d16;
+ color:white;
  font-family:Arial,sans-serif
 }
 
+/* LOGO */
 .logo-header{
  background:#080d16;
  display:flex;
@@ -29,74 +33,20 @@ body{
  object-fit:contain;
  border-radius:50%;
 }
-</style>
-</head>
 
-<body>
-
-<header class="logo-header">
-<img src="logo.webp" alt="MR IPTV GLOBAL">
-</header>
-
-<!-- তোমার আগের IPTV Player, Channel এবং JavaScript কোড এখানে থাকবে -->
-
-</body>
-</html>
-
-</style>
-</head>
-
-<body>
-
-<header class="logo-header">
-<img src="logo.webp" alt="MR IPTV GLOBAL">
-</header>
-
-<!-- তোমার আগের IPTV Player, Channel এবং JavaScript কোড এখানে থাকবে -->
-
-</body>
-</html>
- html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MR IPTV GLOBAL</title>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-
- <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#080d16;color:white;
- font-family:Arial,sans-serif
+/* INFO */
+.info{
+ text-align:center;
+ color:#aaa;
+ padding:12px
 }
 
-.logo-header{
- background:#080d16;
- display:flex;
- justify-content:center;
- align-items:center;
- padding:12px;
+/* PLAYER */
+.player{
+ background:#000;
  width:100%;
+ aspect-ratio:16/9
 }
-
-.logo-header img{
- width:180px;
- height:180px;
- object-fit:contain;
- border-radius:50%;
-}
-</style>
-
-<header class="logo-header">
-<img src="logo.webp" alt="MR IPTV GLOBAL">
-</header>
-</style>
-
-<header class="logo-header">
-<img src="logo.webp" alt="MR IPTV GLOBAL">
-</header>
-
 
 video,iframe{
  width:100%;
@@ -133,7 +83,9 @@ button{
  background:#1b3048
 }
 
-.tabs button.active{background:#00869e}
+.tabs button.active{
+ background:#00869e
+}
 
 /* INPUT */
 .search{padding:12px}
@@ -168,7 +120,9 @@ input,select{
  font-weight:bold
 }
 
-.channel.active{background:#007d91}
+.channel.active{
+ background:#007d91
+}
 
 .channel small{
  display:block;
@@ -193,7 +147,10 @@ input,select{
  border:1px solid #30445d
 }
 
-.addbox h3{color:#00e5ff}
+.addbox h3{
+ color:#00e5ff;
+ margin-top:0
+}
 
 .addbtn{
  width:100%;
@@ -216,78 +173,18 @@ footer{
  color:#888
 }
 </style>
-
-<header class="logo-header">
-<img src="logo.webp" alt="MR IPTV GLOBAL">
-</header>
-
-.logo-header img{
-  width:180px;
-  height:180px;
-  object-fit:contain;
-  border-radius:50%;
-}
-.info{text-align:center;color:#aaa;padding:12px}
-.player{background:#000;width:100%;aspect-ratio:16/9}
-video,iframe{width:100%;height:100%;border:0}
-iframe{display:none}
-.now{text-align:center;padding:15px;color:#00e5ff}
-.actions,.tabs{display:flex;gap:10px;padding:12px}
-button{
- cursor:pointer;border:0;color:white;
- border-radius:10px;font-size:15px
-}
-.actions button,.tabs button{
- flex:1;padding:15px;background:#1b3048
-}
-.tabs button.active{background:#00869e}
-.search{padding:12px}
-input,select{
- width:100%;padding:14px;margin:6px 0;
- border:1px solid #30445d;border-radius:9px;
- background:#192a40;color:white;font-size:15px
-}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:12px;padding:15px
-}
-.channel{
- background:#192a40;border:1px solid #30445d;
- border-radius:13px;padding:20px 5px;
- text-align:center;min-height:110px;
- font-size:16px;font-weight:bold
-}
-.channel.active{background:#007d91}
-.channel small{display:block;margin-top:10px;color:#aaa}
-.delete{
- background:#a52b35;padding:7px 12px;
- margin-top:12px;font-size:12px
-}
-.addbox{
- margin:12px;padding:15px;
- background:#14243a;border-radius:12px;
- border:1px solid #30445d
-}
-.addbox h3{color:#00e5ff;margin-top:0}
-.addbtn{
- width:100%;padding:15px;background:#008b76;
- font-weight:bold
-}
-.savebtn{
- width:100%;padding:15px;background:#007fbd;
- margin-top:8px
-}
-footer{text-align:center;padding:20px;color:#888}
-</style>
 </head>
 
 <body>
 
+<!-- LOGO -->
 <header class="logo-header">
-  <img src="logo.webp" alt="MR IPTV GLOBAL">
+<img src="logo.webp" alt="MR IPTV GLOBAL">
 </header>
+
 <div class="info">BANGLA TV • NEWS • SPORTS</div>
 
+<!-- VIDEO PLAYER -->
 <div class="player">
 <video id="video" controls playsinline></video>
 <iframe id="yt"
@@ -295,14 +192,16 @@ footer{text-align:center;padding:20px;color:#888}
  allowfullscreen></iframe>
 </div>
 
-<div class="now" id="now">একটি চ্যানেল নির্বাচন করুন</div>
+<div class="now" id="now">
+একটি চ্যানেল নির্বাচন করুন
+</div>
 
 <div class="actions">
 <button onclick="fullScreen()">⛶ Full Screen</button>
 <button onclick="stopPlayer()">⏹ Stop</button>
 </div>
 
-<!-- ADD CHANNEL FORM -->
+<!-- ADD CHANNEL -->
 <div class="addbox">
 <h3>➕ নতুন চ্যানেল যোগ করুন</h3>
 
@@ -320,34 +219,43 @@ footer{text-align:center;padding:20px;color:#888}
 <option value="youtube">YouTube Channel ID</option>
 </select>
 
-<input id="chUrl" placeholder="M3U8 URL / YouTube Channel ID">
+<input id="chUrl"
+placeholder="M3U8 URL / YouTube Channel ID">
 
 <button class="addbtn" onclick="addChannel()">
 ➕ ADD CHANNEL
 </button>
-
 </div>
 
+<!-- SEARCH -->
 <div class="search">
-<input id="search" placeholder="🔍 চ্যানেল খুঁজুন..."
+<input id="search"
+placeholder="🔍 চ্যানেল খুঁজুন..."
 oninput="render()">
 </div>
 
+<!-- CATEGORY -->
 <div class="tabs">
-<button class="active" onclick="setCat('সব',this)">সব</button>
+<button class="active"
+onclick="setCat('সব',this)">সব</button>
+
 <button onclick="setCat('নিউজ',this)">নিউজ</button>
+
 <button onclick="setCat('খেলাধুলা',this)">Sports</button>
 </div>
 
+<!-- CHANNEL LIST -->
 <div class="grid" id="channels"></div>
 
 <footer>MR IPTV GLOBAL © 2026</footer>
 
 <script>
 
+/* PLAYLIST */
 const playlistURL =
 "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/channels.stream/live-orgin/channels.stream/playlist.m3u8";
 
+/* DEFAULT CHANNELS */
 const defaultChannels = [
 {name:"Somoy TV",cat:"বাংলাদেশ",url:"UCxHoBXkY88Tb8z1Ssj6CWsQ",type:"youtube"},
 {name:"Jamuna TV",cat:"বাংলাদেশ",url:"UCN6sm8iHiPd0cnoUardDAnw",type:"youtube"},
@@ -366,11 +274,14 @@ const defaultChannels = [
 {name:"Channel S",cat:"বাংলাদেশ",url:"",type:"m3u8"}
 ];
 
+/* LOAD CHANNELS */
 let channels;
 
 try{
  channels=JSON.parse(localStorage.getItem("mr_channels"));
- if(!Array.isArray(channels)) channels=defaultChannels;
+ if(!Array.isArray(channels)){
+   channels=defaultChannels;
+ }
 }catch(e){
  channels=defaultChannels;
 }
@@ -382,10 +293,15 @@ const video=document.getElementById("video");
 const yt=document.getElementById("yt");
 const now=document.getElementById("now");
 
+/* SAVE */
 function save(){
- localStorage.setItem("mr_channels",JSON.stringify(channels));
+ localStorage.setItem(
+  "mr_channels",
+  JSON.stringify(channels)
+ );
 }
 
+/* ADD CHANNEL */
 function addChannel(){
 
  const name=document.getElementById("chName").value.trim();
@@ -411,6 +327,7 @@ function addChannel(){
  }
 
  channels.push({name,cat,url,type});
+
  save();
  render();
 
@@ -420,27 +337,41 @@ function addChannel(){
  alert("চ্যানেল সফলভাবে যোগ হয়েছে!");
 }
 
+/* DELETE CHANNEL */
 function deleteChannel(index){
+
  if(!confirm("এই চ্যানেলটি ডিলিট করবেন?"))return;
+
  channels.splice(index,1);
+
  save();
  render();
 }
 
+/* STOP PLAYER */
 function stopPlayer(){
- if(hls){hls.destroy();hls=null}
+
+ if(hls){
+   hls.destroy();
+   hls=null;
+ }
+
  video.pause();
  video.removeAttribute("src");
  video.load();
+
  yt.src="about:blank";
  yt.style.display="none";
  video.style.display="block";
+
  now.innerText="প্লেয়ার বন্ধ";
 }
 
+/* PLAY CHANNEL */
 function playChannel(ch){
 
  stopPlayer();
+
  now.innerText="▶ "+ch.name;
 
  if(!ch.url){
@@ -449,106 +380,157 @@ function playChannel(ch){
  }
 
  if(ch.type==="youtube"){
+
    video.style.display="none";
    yt.style.display="block";
+
    yt.src="https://www.youtube-nocookie.com/embed/live_stream?channel="+
    encodeURIComponent(ch.url)+"&autoplay=1";
+
  }
  else{
    playM3U8(ch.url);
  }
 }
 
+/* M3U8 PLAYER */
 function playM3U8(url){
 
+ video.style.display="block";
+ yt.style.display="none";
+
  if(Hls.isSupported()){
+
    hls=new Hls();
+
    hls.loadSource(url);
    hls.attachMedia(video);
+
    hls.on(Hls.Events.MANIFEST_PARSED,()=>{
      video.play().catch(()=>{});
    });
+
+   hls.on(Hls.Events.ERROR,(event,data)=>{
+     if(data.fatal){
+       now.innerText="Stream চালু হয়নি। লিংক পরীক্ষা করুন।";
+     }
+   });
+
  }
  else if(video.canPlayType("application/vnd.apple.mpegurl")){
+
    video.src=url;
    video.play().catch(()=>{});
+
  }
  else{
+
    now.innerText="এই ব্রাউজারে M3U8 সাপোর্ট নেই";
+
  }
 }
 
+/* FULL SCREEN */
 function fullScreen(){
+
  const box=document.querySelector(".player");
- if(box.requestFullscreen)box.requestFullscreen();
- else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
+
+ if(box.requestFullscreen){
+   box.requestFullscreen();
+ }
+ else if(video.webkitEnterFullscreen){
+   video.webkitEnterFullscreen();
+ }
 }
 
+/* CATEGORY */
 function setCat(cat,btn){
+
  category=cat;
+
  document.querySelectorAll(".tabs button")
  .forEach(b=>b.classList.remove("active"));
+
  btn.classList.add("active");
+
  render();
 }
 
+/* SHOW CHANNELS */
 function render(){
 
  const grid=document.getElementById("channels");
- const search=document.getElementById("search").value.toLowerCase();
+
+ const search=document.getElementById("search")
+ .value.toLowerCase();
 
  grid.innerHTML="";
 
  if(category==="সব" && !search){
 
- const btn=document.createElement("button");
- btn.className="channel";
- btn.innerHTML="📡<small>Playlist TV</small>";
- btn.onclick=()=>{
-   stopPlayer();
-   now.innerText="M3U8 Playlist TV";
-   playM3U8(playlistURL);
- };
- grid.appendChild(btn);
+   const btn=document.createElement("button");
 
+   btn.className="channel";
+   btn.innerHTML="📡<small>Playlist TV</small>";
+
+   btn.onclick=()=>{
+     stopPlayer();
+     now.innerText="M3U8 Playlist TV";
+     playM3U8(playlistURL);
+   };
+
+   grid.appendChild(btn);
  }
 
  channels.forEach((ch,index)=>{
 
- if(category!=="সব" &&
- ch.cat!==category &&
- !(category==="নিউজ" && ch.cat==="বাংলাদেশ"))return;
+   if(category!=="সব" &&
+   ch.cat!==category &&
+   !(category==="নিউজ" && ch.cat==="বাংলাদেশ")){
+     return;
+   }
 
- if(!ch.name.toLowerCase().includes(search))return;
+   if(!ch.name.toLowerCase().includes(search)){
+     return;
+   }
 
- const card=document.createElement("div");
- card.className="channel";
+   const card=document.createElement("div");
+   card.className="channel";
 
- const play=document.createElement("button");
- play.className="channel";
- play.style.width="100%";
- play.style.border="0";
- play.textContent="📺 "+ch.name;
+   const play=document.createElement("button");
 
- const info=document.createElement("small");
- info.textContent=ch.type==="youtube"?"YouTube":"M3U8";
+   play.className="channel";
+   play.style.width="100%";
+   play.style.border="0";
 
- play.appendChild(info);
- play.onclick=()=>playChannel(ch);
+   play.textContent="📺 "+ch.name;
 
- const del=document.createElement("button");
- del.className="delete";
- del.textContent="🗑 Delete";
- del.onclick=()=>deleteChannel(index);
+   const info=document.createElement("small");
 
- card.appendChild(play);
- card.appendChild(del);
- grid.appendChild(card);
+   info.textContent=
+   ch.type==="youtube"?"YouTube":"M3U8";
+
+   play.appendChild(info);
+
+   play.onclick=()=>playChannel(ch);
+
+   const del=document.createElement("button");
+
+   del.className="delete";
+   del.textContent="🗑 Delete";
+
+   del.onclick=()=>deleteChannel(index);
+
+   card.appendChild(play);
+   card.appendChild(del);
+
+   grid.appendChild(card);
 
  });
 
 }
 
+/* START */
 render();
 
 </script>
